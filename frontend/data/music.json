@@ -1378,6 +1378,32 @@
     "likes": 2
   },
   {
+    "id": "9de4396f-a17f-4b30-84d1-815b8caf1a39",
+    "title": "FΞΛR!",
+    "audio": "/music/9de4396f-a17f-4b30-84d1-815b8caf1a39.m4a",
+    "image": "https://cdn2.suno.ai/64c26d49-404a-4886-b211-642525df5923.jpeg",
+    "imageLarge": "https://cdn2.suno.ai/64c26d49-404a-4886-b211-642525df5923.jpeg",
+    "duration": 242,
+    "tags": "industrial metalcore, industrial rock, dark metal (electronic-metal fusion)",
+    "date": "2026-06-03",
+    "createdAt": "2026-06-03T16:45:44.411Z",
+    "plays": 36,
+    "likes": 4
+  },
+  {
+    "id": "d42bd7fb-e65d-4649-960c-5201a8bb27eb",
+    "title": "Temüjin Borjigin",
+    "audio": "/music/d42bd7fb-e65d-4649-960c-5201a8bb27eb.m4a",
+    "image": "https://cdn2.suno.ai/0f46f186-b3e5-476e-b508-ef56f4a9d1c5.jpeg",
+    "imageLarge": "https://cdn2.suno.ai/0f46f186-b3e5-476e-b508-ef56f4a9d1c5.jpeg",
+    "duration": 194,
+    "tags": "Mongolian folk metal, psytrance, overtone throat-singing (khöömei)",
+    "date": "2026-06-03",
+    "createdAt": "2026-06-03T01:33:47.352Z",
+    "plays": 36,
+    "likes": 4
+  },
+  {
     "id": "a0caa2aa-d022-47f6-bc73-d9aa19395832",
     "title": "Basso Profondo",
     "audio": "/music/a0caa2aa-d022-47f6-bc73-d9aa19395832.m4a",
@@ -1458,7 +1484,7 @@
   {
     "id": "5b7c984f-4ffc-4511-8287-801bf3b1cddc",
     "title": "Chbaroque",
-    "audio": null,
+    "audio": "/music/5b7c984f-4ffc-4511-8287-801bf3b1cddc.m4a",
     "image": "https://cdn2.suno.ai/e781478a-36b7-46b8-98cd-cb8fd34c6e67.jpeg",
     "imageLarge": "https://cdn2.suno.ai/e781478a-36b7-46b8-98cd-cb8fd34c6e67.jpeg",
     "duration": 200,
@@ -1484,7 +1510,7 @@
   {
     "id": "aeb602f5-19f3-4ac4-a7ee-ddd6a5823585",
     "title": "Si j'avais le pouvoir",
-    "audio": null,
+    "audio": "/music/aeb602f5-19f3-4ac4-a7ee-ddd6a5823585.m4a",
     "image": "https://cdn2.suno.ai/24e90fec-f511-4ad6-bda7-d452f90ddaaf.jpeg",
     "imageLarge": "https://cdn2.suno.ai/24e90fec-f511-4ad6-bda7-d452f90ddaaf.jpeg",
     "duration": 421,
@@ -1495,35 +1521,9 @@
     "likes": 4
   },
   {
-    "id": "9de4396f-a17f-4b30-84d1-815b8caf1a39",
-    "title": "FΞΛR!",
-    "audio": null,
-    "image": "https://cdn2.suno.ai/64c26d49-404a-4886-b211-642525df5923.jpeg",
-    "imageLarge": "https://cdn2.suno.ai/64c26d49-404a-4886-b211-642525df5923.jpeg",
-    "duration": 242,
-    "tags": "industrial metalcore, industrial rock, dark metal (electronic-metal fusion)",
-    "date": "2026-06-03",
-    "createdAt": "2026-06-03T16:45:44.411Z",
-    "plays": 32,
-    "likes": 4
-  },
-  {
-    "id": "d42bd7fb-e65d-4649-960c-5201a8bb27eb",
-    "title": "Temüjin Borjigin",
-    "audio": null,
-    "image": "https://cdn2.suno.ai/0f46f186-b3e5-476e-b508-ef56f4a9d1c5.jpeg",
-    "imageLarge": "https://cdn2.suno.ai/0f46f186-b3e5-476e-b508-ef56f4a9d1c5.jpeg",
-    "duration": 194,
-    "tags": "Mongolian folk metal, psytrance, overtone throat-singing (khöömei)",
-    "date": "2026-06-03",
-    "createdAt": "2026-06-03T01:33:47.352Z",
-    "plays": 32,
-    "likes": 4
-  },
-  {
     "id": "8d572797-15f0-409b-8492-4019c88af8d9",
     "title": "Pralaya",
-    "audio": null,
+    "audio": "/music/8d572797-15f0-409b-8492-4019c88af8d9.m4a",
     "image": "https://cdn2.suno.ai/c813a0d5-30d2-400b-916d-77fa2c0013de.jpeg",
     "imageLarge": "https://cdn2.suno.ai/c813a0d5-30d2-400b-916d-77fa2c0013de.jpeg",
     "duration": 188,
@@ -1536,7 +1536,7 @@
   {
     "id": "c3db277c-1097-4ebc-8beb-d6bc0f9ab392",
     "title": "Percuta",
-    "audio": null,
+    "audio": "/music/c3db277c-1097-4ebc-8beb-d6bc0f9ab392.m4a",
     "image": "https://cdn2.suno.ai/845c2959-627b-48eb-9c63-5278d732b619.jpeg",
     "imageLarge": "https://cdn2.suno.ai/845c2959-627b-48eb-9c63-5278d732b619.jpeg",
     "duration": 228,
@@ -1562,7 +1562,7 @@
   {
     "id": "43a2f27c-a8c3-4a24-9021-8f8f2d0a3a87",
     "title": "A Child is Born",
-    "audio": null,
+    "audio": "/music/43a2f27c-a8c3-4a24-9021-8f8f2d0a3a87.m4a",
     "image": "https://cdn2.suno.ai/7d0e6c1f-4085-4a60-8235-5da6253c71f0.jpeg",
     "imageLarge": "https://cdn2.suno.ai/7d0e6c1f-4085-4a60-8235-5da6253c71f0.jpeg",
     "duration": 193,
@@ -1575,7 +1575,7 @@
   {
     "id": "82047a6d-d5b1-42bf-becc-766e278ebae2",
     "title": "Rival Realms III",
-    "audio": null,
+    "audio": "/music/82047a6d-d5b1-42bf-becc-766e278ebae2.m4a",
     "image": "https://cdn2.suno.ai/a687c7b2-65f3-48a8-8815-5064193c57e6.jpeg",
     "imageLarge": "https://cdn2.suno.ai/a687c7b2-65f3-48a8-8815-5064193c57e6.jpeg",
     "duration": 313,
