@@ -15,7 +15,7 @@
   {
     "id": "def16247-0d6e-4022-8bf8-b30093503374",
     "title": "Dors bien mon fils",
-    "audio": null,
+    "audio": "/music/def16247-0d6e-4022-8bf8-b30093503374.m4a",
     "image": "https://cdn2.suno.ai/f0ab9869-32a2-4217-a3c3-0c2fd6a66530.jpeg",
     "imageLarge": "https://cdn2.suno.ai/f0ab9869-32a2-4217-a3c3-0c2fd6a66530.jpeg",
     "duration": 328,
@@ -28,7 +28,7 @@
   {
     "id": "d51efc00-7ab2-4f6a-8aad-8f6a1df0bbe8",
     "title": "Weltbrand",
-    "audio": null,
+    "audio": "/music/d51efc00-7ab2-4f6a-8aad-8f6a1df0bbe8.m4a",
     "image": "https://cdn2.suno.ai/e4a59fb2-0b1b-47a9-ac4f-9d26aec6cb42.jpeg",
     "imageLarge": "https://cdn2.suno.ai/e4a59fb2-0b1b-47a9-ac4f-9d26aec6cb42.jpeg",
     "duration": 243,
@@ -145,7 +145,7 @@
   {
     "id": "75aeaae1-65ae-4703-92e9-f322bfa7d040",
     "title": "Ya Carthage",
-    "audio": null,
+    "audio": "/music/75aeaae1-65ae-4703-92e9-f322bfa7d040.m4a",
     "image": "https://cdn2.suno.ai/738d98fb-85d1-463f-a955-ad6e3117334f.jpeg",
     "imageLarge": "https://cdn2.suno.ai/738d98fb-85d1-463f-a955-ad6e3117334f.jpeg",
     "duration": 313,
@@ -171,7 +171,7 @@
   {
     "id": "9a19d659-6b55-4832-b96b-386e48683666",
     "title": "Carthago et Roma",
-    "audio": null,
+    "audio": "/music/9a19d659-6b55-4832-b96b-386e48683666.m4a",
     "image": "https://cdn2.suno.ai/32b2e20d-b008-4c54-b6e4-e05345fb5bef.jpeg",
     "imageLarge": "https://cdn2.suno.ai/32b2e20d-b008-4c54-b6e4-e05345fb5bef.jpeg",
     "duration": 293,
@@ -249,7 +249,7 @@
   {
     "id": "0d645d61-4403-448b-9cf5-b6a27bad61a6",
     "title": "Rival Realms I",
-    "audio": null,
+    "audio": "/music/0d645d61-4403-448b-9cf5-b6a27bad61a6.m4a",
     "image": "https://cdn2.suno.ai/f9b8057f-84d2-4ce4-887a-71f5bad63222.jpeg",
     "imageLarge": "https://cdn2.suno.ai/f9b8057f-84d2-4ce4-887a-71f5bad63222.jpeg",
     "duration": 129,
@@ -353,7 +353,7 @@
   {
     "id": "cbf966f1-60ec-46c1-9ddb-c59f39ceff3a",
     "title": "Batucada",
-    "audio": null,
+    "audio": "/music/cbf966f1-60ec-46c1-9ddb-c59f39ceff3a.m4a",
     "image": "https://cdn2.suno.ai/1e3f37fc-96b3-459e-82b6-41f04dd08ef0.jpeg",
     "imageLarge": "https://cdn2.suno.ai/1e3f37fc-96b3-459e-82b6-41f04dd08ef0.jpeg",
     "duration": 174,
@@ -377,9 +377,22 @@
     "likes": 5
   },
   {
+    "id": "783665ef-08be-4bbd-8b86-a2822ec8aa2e",
+    "title": "The 13th Warrior (Remix)",
+    "audio": "/music/783665ef-08be-4bbd-8b86-a2822ec8aa2e.m4a",
+    "image": "https://cdn2.suno.ai/c761d029-30c0-4d08-9372-bcb26dcf60e7.jpeg",
+    "imageLarge": "https://cdn2.suno.ai/c761d029-30c0-4d08-9372-bcb26dcf60e7.jpeg",
+    "duration": 183,
+    "tags": "phonk, orchestral, cinematic",
+    "date": "2026-07-11",
+    "createdAt": "2026-07-11T01:45:12.780Z",
+    "plays": 79,
+    "likes": 10
+  },
+  {
     "id": "fb4192ad-b282-40f9-b10a-a877c248ea56",
     "title": "Eternal Varda",
-    "audio": null,
+    "audio": "/music/fb4192ad-b282-40f9-b10a-a877c248ea56.m4a",
     "image": "https://cdn2.suno.ai/814c81ea-7b3f-4536-b598-66971da2b650.jpeg",
     "imageLarge": "https://cdn2.suno.ai/814c81ea-7b3f-4536-b598-66971da2b650.jpeg",
     "duration": 479,
@@ -403,22 +416,9 @@
     "likes": 9
   },
   {
-    "id": "783665ef-08be-4bbd-8b86-a2822ec8aa2e",
-    "title": "The 13th Warrior (Remix)",
-    "audio": null,
-    "image": "https://cdn2.suno.ai/c761d029-30c0-4d08-9372-bcb26dcf60e7.jpeg",
-    "imageLarge": "https://cdn2.suno.ai/c761d029-30c0-4d08-9372-bcb26dcf60e7.jpeg",
-    "duration": 183,
-    "tags": "phonk, orchestral, cinematic",
-    "date": "2026-07-11",
-    "createdAt": "2026-07-11T01:45:12.780Z",
-    "plays": 71,
-    "likes": 10
-  },
-  {
     "id": "f5fa4544-d611-45a6-9143-aea3d55b7961",
     "title": "Psalm of the forgotten",
-    "audio": null,
+    "audio": "/music/f5fa4544-d611-45a6-9143-aea3d55b7961.m4a",
     "image": "https://cdn2.suno.ai/efdc3b89-c2c1-42fc-90ef-c726b6218f0d.jpeg",
     "imageLarge": "https://cdn2.suno.ai/efdc3b89-c2c1-42fc-90ef-c726b6218f0d.jpeg",
     "duration": 479,
@@ -457,7 +457,7 @@
   {
     "id": "65905903-94b6-4ec7-accc-bc899e1d7cc3",
     "title": "The Carthaginian",
-    "audio": null,
+    "audio": "/music/65905903-94b6-4ec7-accc-bc899e1d7cc3.m4a",
     "image": "https://cdn2.suno.ai/b7cbf8a7-a8b1-463d-ae9c-ac34424e1354.jpeg",
     "imageLarge": "https://cdn2.suno.ai/b7cbf8a7-a8b1-463d-ae9c-ac34424e1354.jpeg",
     "duration": 199,
@@ -496,7 +496,7 @@
   {
     "id": "f97549fe-84dc-4762-9902-879d52145732",
     "title": "De Magnitudie",
-    "audio": null,
+    "audio": "/music/f97549fe-84dc-4762-9902-879d52145732.m4a",
     "image": "https://cdn2.suno.ai/b6305efa-185a-439f-be4a-47b7e42b5b04.jpeg",
     "imageLarge": "https://cdn2.suno.ai/b6305efa-185a-439f-be4a-47b7e42b5b04.jpeg",
     "duration": 153,
@@ -522,7 +522,7 @@
   {
     "id": "2329dcca-7cab-4f77-a67f-a7bd1f3e9496",
     "title": "Ukraination",
-    "audio": null,
+    "audio": "/music/2329dcca-7cab-4f77-a67f-a7bd1f3e9496.m4a",
     "image": "https://cdn2.suno.ai/f3742692-847e-4427-a598-1ac1a9414691.jpeg",
     "imageLarge": "https://cdn2.suno.ai/f3742692-847e-4427-a598-1ac1a9414691.jpeg",
     "duration": 196,
