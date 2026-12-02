@@ -30,6 +30,12 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/creations/ecritures/l-homme-au-masque-de-verre": ["./data/content/ecritures/**/*"],
   },
+  // ProjectVisual / HeroFan testent l'existence d'images avec fs.existsSync(path.join(cwd, "public", …)) :
+  // le tracing embarque alors tout public/ dans la fonction serveur. Les musiques (~300 Mo, servies en
+  // statique, jamais lues par fs) la rendaient trop grosse pour Netlify (« request body too large »).
+  outputFileTracingExcludes: {
+    "*": ["./public/music/**/*"],
+  },
   /** Formats servis par l’optimiseur d’images (grille + zoom modale). */
   images: {
     formats: ["image/avif", "image/webp"],
