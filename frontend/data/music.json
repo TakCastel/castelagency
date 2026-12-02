@@ -223,7 +223,7 @@
   {
     "id": "7c495c24-7e62-4c27-b281-0ad97eb279e6",
     "title": "Circadance",
-    "audio": null,
+    "audio": "/music/7c495c24-7e62-4c27-b281-0ad97eb279e6.m4a",
     "image": "https://cdn2.suno.ai/04473e22-6680-4276-9360-4655d6bc5ab6.jpeg",
     "imageLarge": "https://cdn2.suno.ai/04473e22-6680-4276-9360-4655d6bc5ab6.jpeg",
     "duration": 189,
@@ -1224,7 +1224,7 @@
   {
     "id": "9bc4d05b-046d-4e07-b83f-3ca2c3230ed9",
     "title": "J'en ai marre",
-    "audio": null,
+    "audio": "/music/9bc4d05b-046d-4e07-b83f-3ca2c3230ed9.m4a",
     "image": "https://cdn2.suno.ai/cf3d9750-e9f6-48b3-aee2-241a509150ed.jpeg",
     "imageLarge": "https://cdn2.suno.ai/cf3d9750-e9f6-48b3-aee2-241a509150ed.jpeg",
     "duration": 268,
@@ -1939,7 +1939,7 @@
   {
     "id": "4d5fa55e-7278-4984-b2b8-13b4144b9167",
     "title": "Bronze Cathedral (Remastered)",
-    "audio": null,
+    "audio": "/music/4d5fa55e-7278-4984-b2b8-13b4144b9167.m4a",
     "image": "https://cdn2.suno.ai/0b1df2c8-080d-42a9-8908-db68535d3512.jpeg",
     "imageLarge": "https://cdn2.suno.ai/0b1df2c8-080d-42a9-8908-db68535d3512.jpeg",
     "duration": 152,
