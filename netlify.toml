@@ -35,3 +35,9 @@
   for = "/brand/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Musiques hébergées par le site (un fichier par id Suno, jamais modifié) : cache long.
+[[headers]]
+  for = "/music/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

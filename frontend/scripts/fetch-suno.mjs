@@ -4,11 +4,12 @@
  * et les écrit dans data/music.json (lu par data/music.ts).
  *
  * Suno n'a pas d'API publique : on lit l'endpoint du profil public utilisé par suno.com.
- * Audio et pochettes restent servis par les CDN de Suno (rien n'est hébergé ici).
+ * Les pochettes restent sur le CDN de Suno ; l'audio est hébergé ici (public/music).
  *
  * Usage : node scripts/fetch-suno.mjs   (à relancer pour mettre la liste à jour)
  */
 import { writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,23 +31,15 @@ for (let page = 1; page <= 50; page++) {
 }
 
 /**
- * Source audio : la vidéo publique du morceau (cdn1.suno.ai/<id>.mp4, piste AAC complète, permanente).
- * Les m4a de `media_urls` sont chiffrés et expirent au bout d'un mois, le mp3 de cdn1 est refusé (403).
- * Un <audio> lit très bien un mp4 en ignorant l'image. Si la vidéo n'existe pas, audio = null
- * et la carte renvoie vers suno.com.
+ * Source audio : fichiers hébergés par le site, public/music/<id>.m4a (servis en /music/<id>.m4a).
+ * Depuis fin novembre 2026 Suno ne sert plus l'audio publiquement : le mp4/mp3 de cdn1 exige une
+ * signature (403) et le m4a de `media_urls` est chiffré. Pour ajouter un morceau : télécharger le mp3
+ * depuis Suno puis `ffmpeg -i <id>.mp3 -vn -map_metadata -1 -c:a aac -b:a 96k -movflags +faststart
+ * public/music/<id>.m4a`. Sans fichier, audio = null et la carte renvoie vers suno.com.
  */
-async function playable(url) {
-  if (!url) return false;
-  const res = await fetch(url, { headers: { Range: "bytes=0-15", "User-Agent": "Mozilla/5.0" } });
-  return res.status === 200 || res.status === 206;
-}
-
+const MUSIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "music");
 const published = clips.filter((c) => c.status === "complete" && c.is_public && !c.is_trashed && !c.is_hidden);
-const ok = [];
-for (let i = 0; i < published.length; i += 16) {
-  const batch = published.slice(i, i + 16);
-  ok.push(...(await Promise.all(batch.map((c) => playable(c.video_url ?? `https://cdn1.suno.ai/${c.id}.mp4`)))));
-}
+const ok = published.map((c) => existsSync(path.join(MUSIC_DIR, `${c.id}.m4a`)));
 
 const score = (t) => t.plays + 10 * t.likes;
 
@@ -54,7 +47,7 @@ const tracks = published
   .map((c, i) => ({
     id: c.id,
     title: c.title?.trim() || "Sans titre",
-    audio: ok[i] ? (c.video_url ?? `https://cdn1.suno.ai/${c.id}.mp4`) : null,
+    audio: ok[i] ? `/music/${c.id}.m4a` : null,
     image: c.image_url,
     imageLarge: c.image_large_url ?? c.image_url,
     duration: Math.round(c.metadata?.duration ?? 0),
@@ -71,4 +64,4 @@ const tracks = published
 await writeFile(OUT, JSON.stringify(tracks, null, 2) + "\n");
 const missing = tracks.filter((t) => !t.audio).map((t) => t.title);
 console.log(`${tracks.length} morceaux écrits dans ${path.relative(process.cwd(), OUT)}`);
-if (missing.length) console.log(`Sans audio public (lien vers Suno) : ${missing.join(", ")}`);
+if (missing.length) console.log(`Sans fichier dans public/music (lien vers Suno) : ${missing.join(", ")}`);

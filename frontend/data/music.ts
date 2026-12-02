@@ -1,14 +1,14 @@
 /**
  * Musiques de Kira Valentine (Suno), triées par un mix likes + écoutes (un like = 10 écoutes).
  * La liste est générée par `node scripts/fetch-suno.mjs` dans music.json :
- * audio et pochettes restent sur les CDN de Suno.
+ * pochettes sur le CDN de Suno, audio hébergé par le site (public/music).
  */
 import data from "./music.json";
 
 export type MusicTrack = {
   id: string;
   title: string;
-  /** Vidéo mp4 du morceau sur cdn1.suno.ai (lue par <audio>) ; null si Suno ne la sert pas → lien vers suno.com. */
+  /** Fichier hébergé /music/<id>.m4a ; null si absent de public/music → lien vers suno.com. */
   audio: string | null;
   /** Pochette sur cdn2.suno.ai. */
   image: string;
