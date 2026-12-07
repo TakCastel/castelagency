@@ -5,10 +5,10 @@
 <title>Studio Castel, vidéo de présentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=block" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Poppins:wght@600;700;800&family=Saira:ital,wght@1,800&display=block" rel="stylesheet" />
 <style>
   :root {
-    --red: #FF2B2B; --red-deep: #D61F1F; --ink: #09090B; --surface: #16161A;
+    --red: #FF2B2B; --ink: #09090B; --surface: #16161A;
     --paper: #FFFFFF; --warm: #F6F4F0; --gray: #A1A1AA; --gray-l: #52525B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,117 +18,131 @@
     background: var(--ink); font-family: Inter, system-ui, sans-serif; color: var(--paper);
     transform-origin: 0 0;
   }
+  #cam { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
   .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
   .abs { position: absolute; }
   .display { font-family: Poppins, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.02; }
-  .label { font-size: 22px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-  .pill { display: inline-block; border-radius: 999px; padding: 14px 30px; font-weight: 500; }
-  .mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-  .mask > span { display: inline-block; will-change: transform; }
+  .brand { font-family: Saira, Poppins, sans-serif; font-weight: 800; font-style: italic; letter-spacing: -0.01em; line-height: 1; }
+  .label { font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .pill { display: inline-block; border-radius: 999px; padding: 14px 30px; font-weight: 600; white-space: nowrap; }
   .ch { display: inline-block; will-change: transform; white-space: pre; }
-  .chwrap { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .chwrap { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.12em 0.14em 0.14em 0.04em; margin: -0.12em -0.14em -0.14em -0.04em; }
   img { display: block; }
-  .shot { border-radius: 30px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.45); background: #111; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   .redsq { background: var(--red); border-radius: 64px; display: flex; align-items: center; justify-content: center; }
+  .burst { position: absolute; left: 50%; top: 50%; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px; border-radius: 50%; }
 
-  /* HUD */
+  /* appareils */
+  .dev { position: absolute; will-change: transform; }
+  .dev .scr { position: absolute; overflow: hidden; background: #111; }
+  .dev .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+  .phone { background: #0b0b0d; border-radius: 15% / 7%; box-shadow: 0 0 0 3px #2a2a30 inset, 0 40px 70px rgba(0,0,0,0.5); }
+  .phone .scr { inset: 3.6% 4.6%; border-radius: 12% / 5.6%; }
+  .phone::after { content: ""; position: absolute; left: 38%; right: 38%; top: 5.2%; height: 2.4%; border-radius: 99px; background: #0b0b0d; }
+  .frame { background: #0b0b0d; border-radius: 26px; box-shadow: 0 0 0 3px #2a2a30 inset, 0 40px 70px rgba(0,0,0,0.5); }
+  .frame .scr { inset: 16px; border-radius: 12px; }
+  .monitor .stand { position: absolute; left: 50%; top: 100%; width: 22%; height: 70px; margin-left: -11%; background: linear-gradient(#1b1b20, #0b0b0d); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
+  .monitor .foot { position: absolute; left: 50%; top: calc(100% + 62px); width: 40%; height: 16px; margin-left: -20%; border-radius: 10px; background: #0b0b0d; box-shadow: 0 20px 30px rgba(0,0,0,0.4); }
+  .browser { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 70px rgba(0,0,0,0.45); }
+  .browser .bar { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: #E9E7E2; display: flex; align-items: center; gap: 9px; padding-left: 20px; }
+  .browser .bar i { width: 13px; height: 13px; border-radius: 50%; background: #FF5F57; }
+  .browser .bar i:nth-child(2) { background: #FEBC2E; } .browser .bar i:nth-child(3) { background: #28C840; }
+  .browser .bar b { margin-left: 16px; height: 24px; width: 46%; border-radius: 99px; background: #fff; }
+  .browser .scr { left: 0; right: 0; top: 46px; bottom: 0; }
+
+  .chip { display: inline-flex; align-items: center; gap: 14px; border-radius: 999px; background: var(--ink); color: #fff; padding: 16px 30px 16px 24px; font-size: 32px; font-weight: 600; margin-right: 14px; will-change: transform; }
+  .chip svg { width: 38px; height: 38px; }
+  .chip.light { background: #fff; color: var(--ink); }
+
+  .part { position: absolute; left: 0; top: 0; display: none; will-change: transform; }
   #hud { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
-  #hud .label { position: absolute; font-size: 18px; }
+  #hud .label { position: absolute; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; pointer-events: none; }
+  #black { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; pointer-events: none; }
+  #play { position: fixed; inset: 0; z-index: 99; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); color: #fff; font: 600 28px Inter, sans-serif; cursor: pointer; }
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="cam">
 
-  <!-- 1. INTRO -->
-  <section class="scene" id="s1">
-    <div class="abs" id="s1-sq-wrap" style="left:960px; top:470px; width:0; height:0;">
-      <div class="abs redsq" id="s1-sq" style="width:260px; height:260px; left:-130px; top:-130px;">
-        <img id="s1-c" src="../frontend/public/brand/studio-castel-c-blanc.svg" style="width:250px; height:250px;" />
+    <!-- 1. INTRO : le logo, puis la montée -->
+    <section class="scene" id="s1">
+      <div class="abs" id="s1-logo" style="inset:0;">
+        <div class="abs" id="s1-ring" style="left:960px; top:420px; width:0; height:0;"></div>
+        <div class="abs" style="left:960px; top:420px; width:0; height:0;">
+          <div class="abs redsq" id="s1-sq" style="width:280px; height:280px; left:-140px; top:-140px;">
+            <img id="s1-c" src="../frontend/public/brand/studio-castel-c-blanc.svg" style="width:268px; height:268px;" />
+          </div>
+        </div>
+        <div class="abs brand" id="s1-word" style="left:0; right:0; top:640px; text-align:center; font-size:170px;"></div>
+        <div class="abs" style="left:0; right:0; top:860px; text-align:center;">
+          <span class="pill" id="s1-pill" style="background:var(--red); color:var(--ink); font-size:34px;">Jeux, apps et sites</span>
+        </div>
       </div>
-    </div>
-    <div class="abs display" id="s1-word" style="left:0; right:0; top:660px; text-align:center; font-size:120px;"></div>
-    <div class="abs" style="left:0; right:0; top:820px; text-align:center;">
-      <span class="pill" id="s1-pill" style="background:var(--red); color:var(--ink); font-size:28px;">Studio indépendant à Avignon</span>
-    </div>
-  </section>
+      <div class="abs" id="s1-win" style="left:960px; top:540px; width:0; height:0;"></div>
+    </section>
 
-  <!-- 2. MANIFESTE -->
-  <section class="scene" id="s2">
-    <div class="abs" id="s2-bg" style="inset:0;"></div>
-    <div class="abs display" id="s2-big" style="left:0; right:0; top:50%; text-align:center; font-size:400px; font-weight:800;"></div>
-    <div class="abs display" id="s2-head" style="left:0; right:0; top:120px; text-align:center; font-size:128px;">
-      <span class="mask"><span>Jeux, apps et sites</span></span>
-      <span class="mask"><span>faits avec le <span style="color:var(--red)">cœur.</span></span></span>
-    </div>
-    <div class="abs" id="s2-fan" style="left:960px; top:1080px; width:0; height:0;"></div>
-  </section>
+    <!-- 2. LES JEUX -->
+    <section class="scene" id="s2"></section>
 
-  <!-- 3. JEUX -->
-  <section class="scene" id="s3"></section>
+    <!-- 3. PARTOUT : mobile, PC, web -->
+    <section class="scene" id="s3" style="background:var(--ink);">
+      <div class="burst" id="s3-burst" style="background:repeating-conic-gradient(rgba(255,43,43,0.16) 0 7deg, transparent 7deg 14deg);"></div>
+      <div class="abs" id="s3-devs" style="inset:0;"></div>
+    </section>
 
-  <!-- 4. APPS ET SITES -->
-  <section class="scene" id="s4" style="background:var(--warm); color:var(--ink);">
-    <div class="abs" style="inset:0; perspective:1800px;">
-      <div class="abs" id="s4-wall" style="left:50%; top:50%; width:0; height:0; transform-style:preserve-3d;"></div>
-    </div>
-    <div class="abs" id="s4-veil" style="inset:0; background:linear-gradient(90deg, var(--warm) 0%, var(--warm) 34%, rgba(246,244,240,0.0) 62%);"></div>
-    <div class="abs" id="s4-veil2" style="inset:0; background:var(--warm); opacity:0;"></div>
-    <div class="abs display" id="s4-title" style="left:120px; top:250px; font-size:180px; color:var(--ink);">
-      <span class="mask"><span>Apps</span></span>
-      <span class="mask"><span>et sites</span></span>
-    </div>
-    <div class="abs" id="s4-sub" style="left:126px; top:660px; width:560px; font-size:38px; line-height:1.35; color:var(--gray-l); font-weight:500;">Sur mesure, de l'idée à la mise en ligne.</div>
-    <div class="abs" id="s4-cards" style="left:0; top:0;"></div>
-  </section>
-
-  <!-- 5. LE STUDIO -->
-  <section class="scene" id="s5" style="background:var(--ink);">
-    <div class="abs display" id="s5-head" style="left:120px; top:250px; font-size:190px;">
-      <span class="mask"><span>Un studio,</span></span>
-      <span class="mask"><span style="color:var(--red)">une personne.</span></span>
-    </div>
-    <div class="abs" id="s5-list" style="left:120px; top:150px;"></div>
-    <div class="abs" id="s5-foot" style="left:126px; top:870px; font-size:44px; color:var(--gray); font-weight:500;">De A à Z, sans intermédiaire.</div>
-    <div class="abs" id="s5-sticker" style="right:150px; top:190px; width:560px; height:700px;"></div>
-  </section>
-
-  <!-- 6. AVIGNON -->
-  <section class="scene" id="s6" style="background:var(--red); color:var(--ink);">
-    <div class="abs display" id="s6-word" style="left:110px; top:120px; font-size:330px; font-weight:800;"></div>
-    <div class="abs" id="s6-sub" style="left:126px; top:500px; font-size:46px; font-weight:500;">Vaucluse et toute la région PACA</div>
-    <div class="abs" id="s6-band1" style="left:-200px; top:690px; width:2400px; height:150px; background:var(--ink); transform:rotate(-5deg); overflow:hidden;">
-      <div class="abs display" id="s6-t1" style="top:22px; left:0; white-space:nowrap; font-size:84px; color:#fff;"></div>
-    </div>
-    <div class="abs" id="s6-band2" style="left:-200px; top:850px; width:2400px; height:130px; background:var(--warm); transform:rotate(3deg); overflow:hidden;">
-      <div class="abs display" id="s6-t2" style="top:20px; left:0; white-space:nowrap; font-size:72px; color:var(--ink);"></div>
-    </div>
-  </section>
-
-  <!-- 7. OUTRO -->
-  <section class="scene" id="s7" style="background:var(--ink);">
-    <div class="abs" style="left:960px; top:360px; width:0; height:0;">
-      <div class="abs redsq" id="s7-sq" style="width:240px; height:240px; left:-120px; top:-120px;">
-        <img id="s7-c" src="../frontend/public/brand/studio-castel-c-blanc.svg" style="width:230px; height:230px;" />
+    <!-- 4. APPS ET SITES -->
+    <section class="scene" id="s4" style="background:var(--warm); color:var(--ink);">
+      <div class="abs" id="s4-intro" style="inset:0;">
+        <div class="abs" style="inset:0; perspective:1800px;">
+          <div class="abs" id="s4-wall" style="left:50%; top:50%; width:0; height:0; transform-style:preserve-3d;"></div>
+        </div>
+        <div class="abs" style="inset:0; background:rgba(246,244,240,0.55);"></div>
+        <div class="abs display" id="s4-w1" style="left:0; right:0; top:170px; text-align:center; font-size:360px; font-weight:800; color:var(--ink);">Apps</div>
+        <div class="abs display" id="s4-w2" style="left:0; right:0; top:520px; text-align:center; font-size:360px; font-weight:800; color:var(--red);">et sites</div>
       </div>
-    </div>
-    <div class="abs display" id="s7-word" style="left:0; right:0; top:530px; text-align:center; font-size:110px;"></div>
-    <div class="abs" id="s7-line" style="left:0; right:0; top:680px; text-align:center; font-size:40px; color:var(--gray); font-weight:500;">Jeux, apps et sites, faits à Avignon.</div>
-    <div class="abs" id="s7-cta" style="left:0; right:0; top:790px; text-align:center;">
-      <span class="pill display" style="background:var(--red); color:var(--ink); font-size:40px; padding:22px 52px; font-weight:700; letter-spacing:-0.01em;">On discute ?</span>
-      <div style="margin-top:34px; font-size:34px; font-weight:500; color:#fff;">studio-castel.com</div>
-    </div>
-    <div class="abs" id="s7-black" style="inset:0; background:#000; opacity:0;"></div>
-  </section>
+      <div class="abs" id="s4-hl" style="inset:0;"></div>
+    </section>
+
+    <!-- 5. LA MOSAÏQUE -->
+    <section class="scene" id="s5" style="background:var(--ink);">
+      <div class="abs" style="inset:0; perspective:1600px;">
+        <div class="abs" id="s5-grid" style="left:960px; top:540px; width:0; height:0; transform-style:preserve-3d;"></div>
+      </div>
+      <div class="abs" id="s5-dim" style="inset:0; background:var(--ink); opacity:0;"></div>
+      <div class="abs display" id="s5-l1" style="left:0; right:0; top:250px; text-align:center; font-size:230px; font-weight:800;">Un studio.</div>
+      <div class="abs display" id="s5-l2" style="left:0; right:0; top:520px; text-align:center; font-size:230px; font-weight:800; color:var(--red);">Une personne.</div>
+    </section>
+
+    <!-- 6. OUTRO -->
+    <section class="scene" id="s6" style="background:var(--ink);">
+      <div class="abs" id="s6-ring" style="left:960px; top:330px; width:0; height:0;"></div>
+      <div class="abs" style="left:960px; top:330px; width:0; height:0;">
+        <div class="abs redsq" id="s6-sq" style="width:250px; height:250px; left:-125px; top:-125px;">
+          <img id="s6-c" src="../frontend/public/brand/studio-castel-c-blanc.svg" style="width:240px; height:240px;" />
+        </div>
+      </div>
+      <div class="abs brand" id="s6-word" style="left:0; right:0; top:500px; text-align:center; font-size:150px;"></div>
+      <div class="abs" id="s6-line" style="left:0; right:0; top:690px; text-align:center; font-size:42px; color:var(--gray); font-weight:500;">Jeux, apps et sites, faits à Avignon.</div>
+      <div class="abs" id="s6-cta" style="left:0; right:0; top:800px; text-align:center;">
+        <span class="pill display" style="background:var(--red); color:var(--ink); font-size:42px; padding:22px 54px; font-weight:700;">On discute ?</span>
+        <div style="margin-top:32px; font-size:36px; font-weight:600; color:#fff;">studio-castel.com</div>
+      </div>
+    </section>
+
+    <div id="parts" class="abs" style="inset:0; z-index:40; pointer-events:none;"></div>
+  </div>
 
   <div id="hud">
     <div class="label" id="hud-tl" style="left:56px; top:44px;">Studio Castel</div>
-    <div class="label" id="hud-tr" style="right:56px; top:44px;">Avignon, France</div>
-    <div class="label" id="hud-bl" style="left:56px; bottom:44px;"></div>
     <div class="label" id="hud-br" style="right:56px; bottom:44px;">studio-castel.com</div>
   </div>
+  <div id="flash"></div>
+  <div id="black"></div>
 </div>
+<div id="play">Cliquer pour lancer avec le son</div>
 
+<script src="music.js"></script>
 <script>
 /* ---------- utilitaires ---------- */
 const $ = (id) => document.getElementById(id);
@@ -141,13 +155,26 @@ const E = {
   outCubic: (p) => 1 - Math.pow(1 - p, 3),
   inCubic: (p) => p * p * p,
   inOutCubic: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
-  inOutExpo: (p) => (p <= 0 ? 0 : p >= 1 ? 1 : p < 0.5 ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2),
   outBack: (p, s = 1.70158) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2),
-  outQuint: (p) => 1 - Math.pow(1 - p, 5),
 };
 const P = "../frontend/public";
+const G = `${P}/games`;
+const PR = `${P}/assets/projects`;
+/** Hasard déterministe : la même image sort toujours à l'identique. */
+const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const mk = (parent, html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); const el = t.content.firstChild; parent.appendChild(el); return el; };
 
-/** Découpe un texte en lettres masquées. */
+/* ---------- musique : toute la vidéo est écrite en temps (noires) ---------- */
+const M = window.MUSIC || { bpm: 120, drop: 4, file: null };
+const PER = 60 / M.bpm;        // durée d'un temps
+const LEAD = 8;                // temps avant le « drop » : le premier jeu tombe dessus
+const TOTAL = 84;              // 21 mesures
+const DURATION = TOTAL * PER;
+/** Impulsion qui retombe après chaque temps (1 sur le temps, vers 0 ensuite). */
+const pulse = (b, sharp = 5) => Math.exp(-(b - Math.floor(b)) * sharp);
+/** Impulsion après un instant donné. */
+const hit = (b, at, sharp = 4) => (b < at ? 0 : Math.exp(-(b - at) * sharp));
+
 function letters(el, text) {
   el.innerHTML = "";
   const spans = [];
@@ -155,393 +182,485 @@ function letters(el, text) {
     if (!word) continue;
     const w = document.createElement("span");
     w.className = "chwrap";
-    for (const c of word) {
-      const s = document.createElement("span");
-      s.className = "ch";
-      s.textContent = c;
-      w.appendChild(s);
-      spans.push(s);
-    }
+    for (const c of word) { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; w.appendChild(s); spans.push(s); }
     el.appendChild(w);
   }
   return spans;
 }
-/** Anime des lettres qui montent, avec décalage. */
-function riseLetters(spans, t, start, stagger = 0.025, dur = 0.55) {
+function riseLetters(spans, b, start, stagger = 0.06, dur = 1.1) {
   spans.forEach((s, i) => {
-    const p = E.outExpo(seg(t, start + i * stagger, start + i * stagger + dur));
-    s.style.transform = `translateY(${(1 - p) * 110}%) rotate(${(1 - p) * 8}deg)`;
+    const p = E.outExpo(seg(b, start + i * stagger, start + i * stagger + dur));
+    s.style.transform = `translateY(${(1 - p) * 120}%) rotate(${(1 - p) * 10}deg)`;
   });
 }
-function riseMasks(container, t, start, stagger = 0.12, dur = 0.7) {
-  [...container.querySelectorAll(".mask > span")].forEach((s, i) => {
-    const p = E.outExpo(seg(t, start + i * stagger, start + i * stagger + dur));
-    s.style.transform = `translateY(${(1 - p) * 105}%)`;
-  });
+/** Un élément qui claque : arrive trop gros, se pose. */
+function slam(el, b, at, { from = 2.4, dur = 0.9, rot = 0, extra = "" } = {}) {
+  const p = E.outExpo(seg(b, at, at + dur));
+  el.style.opacity = b < at ? 0 : clamp((b - at) * 8);
+  el.style.transform = `${extra} scale(${lerp(from, 1, p)}) rotate(${(1 - p) * rot}deg)`;
 }
-function exitMasks(container, t, start, stagger = 0.06, dur = 0.45) {
-  [...container.querySelectorAll(".mask > span")].forEach((s, i) => {
-    const p = E.inExpo(seg(t, start + i * stagger, start + i * stagger + dur));
-    if (p > 0) s.style.transform = `translateY(${-p * 110}%)`;
-  });
+/** Un élément qui rebondit en apparaissant. */
+function pop(el, b, at, { dur = 1, extra = "", back = 2.2, y = 0 } = {}) {
+  const p = E.outBack(seg(b, at, at + dur), back);
+  el.style.opacity = b < at ? 0 : clamp((b - at) * 8);
+  el.style.transform = `${extra} translateY(${(1 - p) * y}px) scale(${Math.max(0, p)})`;
 }
-const wobble = (t, f = 0.6, a = 1, ph = 0) => Math.sin((t * f + ph) * Math.PI * 2) * a;
 
-/* ---------- données ---------- */
-const GAMES = [
-  { name: "Decalco", tint: "#22B8F0", card: "decalco", cover: "decalco/cover.webp", pitch: "Des décalcomanies à frotter du bout du doigt." },
-  { name: "Pavat", tint: "#7C4DFF", card: "pavat", cover: "pavat/cover.webp", pitch: "Des tuiles, une grille, des lignes à former." },
-  { name: "Godsing", tint: "#14C98B", card: "godsing", cover: "godsing/cover.webp", pitch: "Une planète entière générée à chaque partie." },
-  { name: "Préhistopia", tint: "#FF8A1F", card: "prehistopia", cover: "prehistopia/cover.webp", pitch: "Un city builder au néolithique." },
-];
-const FAN = [
-  { card: "bobitheque", tint: "#FF4FA3" },
-  { card: "pavat", tint: "#7C4DFF" },
-  { card: "decalco", tint: "#22B8F0" },
-  { card: "godsing", tint: "#14C98B" },
-  { card: "prehistopia", tint: "#FF8A1F" },
-];
-const WALL = ["polinizz", "archeode", "florine", "subscrivo", "123soleil", "serpenter", "arnaud", "randex", "brice"];
-const HIGHLIGHTS = [
-  { id: "polinizz", name: "Polinizz", kind: "App", color: "#FFFFFF", shot: "project-polinizz.png" },
-  { id: "bobitheque", name: "Bobithèque", kind: "App", color: "#FF4FA3", shot: "project-bobitheque.png" },
-  { id: "123soleil", name: "1, 2, 3 Soleil", kind: "Site", color: "#1E88E5", shot: "project-123soleil.png" },
-];
+/* ---------- appareils ---------- */
+const imgs = (list) => list.map((s) => `<img src="${s}" />`).join("");
+const phoneHTML = (w, list, style = "") => `<div class="dev phone" style="width:${w}px; height:${Math.round(w * 2.13)}px; ${style}"><div class="scr">${imgs(list)}</div></div>`;
+const frameHTML = (w, h, list, style = "") => `<div class="dev frame" style="width:${w}px; height:${h}px; ${style}"><div class="scr">${imgs(list)}</div></div>`;
+const monitorHTML = (w, list, style = "") => `<div class="dev frame monitor" style="width:${w}px; height:${Math.round((w - 32) * 9 / 16) + 32}px; ${style}"><div class="scr">${imgs(list)}</div><div class="stand"></div><div class="foot"></div></div>`;
+const browserHTML = (w, h, list, style = "") => `<div class="dev browser" style="width:${w}px; height:${h}px; ${style}"><div class="bar"><i></i><i></i><i></i><b></b></div><div class="scr">${imgs(list)}</div></div>`;
+/**
+ * Fait défiler les captures d'un écran : une coupe franche à chaque instant de `starts`,
+ * avec un coup de zoom à l'arrivée puis une lente avancée (l'image ne reste jamais figée).
+ */
+function cut(dev, u, starts, { punch = 0.28, drift = 0.012, pos = null } = {}) {
+  const list = dev.querySelectorAll(".scr img");
+  let idx = 0;
+  starts.forEach((s, i) => { if (u >= s) idx = i; });
+  idx = Math.min(idx, list.length - 1);
+  const l = Math.max(0, u - starts[idx]);
+  list.forEach((im, i) => {
+    im.style.display = i === idx ? "block" : "none";
+    if (i !== idx) return;
+    const z = 1.04 + punch * (1 - E.outExpo(clamp(l / 0.8))) + l * drift;
+    const dir = idx % 2 ? 1 : -1;
+    im.style.transform = `scale(${z}) translate(${dir * l * 0.35}%, ${-l * 0.2}%)`;
+    if (pos) im.style.objectPosition = pos[idx] || "50% 50%";
+  });
+  return { idx, l };
+}
+/** Variante « on traverse » : chaque capture grossit jusqu'à laisser passer la suivante. */
+function zoomThrough(dev, u, starts) {
+  const list = dev.querySelectorAll(".scr img");
+  list.forEach((im, i) => {
+    const a = starts[i], next = starts[i + 1] ?? Infinity;
+    const on = u >= a - 0.0001 && u < next + 0.5;
+    im.style.display = on ? "block" : "none";
+    if (!on) return;
+    const l = u - a;
+    const out = E.inCubic(seg(u, next - 0.5, next + 0.5));
+    im.style.zIndex = String(list.length - i);
+    im.style.transform = `scale(${1.05 + l * 0.03 + out * 3.5})`;
+    im.style.opacity = 1 - seg(u, next, next + 0.5);
+  });
+}
 
-/* ---------- construction ---------- */
+const ICON = {
+  mobile: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.2h2"/></svg>`,
+  pc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>`,
+  web: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c3 3.2 3 15.2 0 18.4M12 2.8c-3 3.2-3 15.2 0 18.4"/></svg>`,
+  store: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C5.900 2.300 5 2.800 5 3.600z"/></svg>`,
+};
+const chip = (icon, text, light = false) => `<span class="chip${light ? " light" : ""}">${ICON[icon]}${text}</span>`;
+
+/* ---------- particules et ondes ---------- */
+const TINTS = ["#FF4FA3", "#7C4DFF", "#22B8F0", "#14C98B", "#FF8A1F", "#FF2B2B", "#FFFFFF", "#FFD23F"];
+const BURSTS = [];
+function addBurst(at, x, y, n = 44, power = 1, colors = TINTS) {
+  const els = [];
+  for (let i = 0; i < n; i++) {
+    const k = BURSTS.length * 100 + i;
+    const size = 14 + rnd(k) * 26;
+    const el = mk($("parts"), `<div class="part" style="width:${size}px; height:${size * (rnd(k + 1) > 0.5 ? 1 : 0.45)}px; margin:-${size / 2}px 0 0 -${size / 2}px; background:${colors[Math.floor(rnd(k + 2) * colors.length)]}; border-radius:${rnd(k + 3) > 0.6 ? "50%" : "5px"};"></div>`);
+    const ang = rnd(k + 4) * Math.PI * 2;
+    els.push({ el, vx: Math.cos(ang) * (500 + rnd(k + 5) * 1100) * power, vy: Math.sin(ang) * (400 + rnd(k + 6) * 900) * power - 250, spin: (rnd(k + 7) - 0.5) * 900, life: 2.4 + rnd(k + 8) * 1.6 });
+  }
+  BURSTS.push({ at, x, y, els });
+}
+function renderBursts(b) {
+  for (const B of BURSTS) {
+    const age = b - B.at;
+    for (const p of B.els) {
+      const on = age >= 0 && age < p.life;
+      p.el.style.display = on ? "block" : "none";
+      if (!on) continue;
+      const s = age * PER; // secondes
+      const d = 1 - Math.exp(-s * 3.2); // freinage
+      const x = B.x + p.vx * d / 3.2, y = B.y + p.vy * d / 3.2 + 520 * s * s;
+      p.el.style.transform = `translate(${x}px, ${y}px) rotate(${p.spin * s}deg) scale(${1 - 0.5 * age / p.life})`;
+      p.el.style.opacity = clamp((p.life - age) * 2);
+    }
+  }
+}
+function ring(el, b, at, color = "#fff") {
+  const age = b - at;
+  if (age < 0 || age > 2.2) { el.style.display = "none"; return; }
+  const p = E.outExpo(age / 2.2);
+  const r = 140 + p * 1200;
+  el.style.display = "block";
+  el.innerHTML = `<div class="abs" style="left:${-r}px; top:${-r}px; width:${2 * r}px; height:${2 * r}px; border-radius:50%; border:${lerp(60, 2, p)}px solid ${color}; opacity:${(1 - p) * 0.9};"></div>`;
+}
+
+/* =====================================================================
+   1. INTRO (temps 0 à 8)
+   ===================================================================== */
 const s1Word = letters($("s1-word"), "Studio Castel");
-const s7Word = letters($("s7-word"), "Studio Castel");
-const s6Word = letters($("s6-word"), "Avignon");
-$("s6-t1").textContent = "Sites internet  •  Applications  •  Jeux vidéo  •  ".repeat(6);
-$("s6-t2").textContent = "L'idée  •  Le design  •  Le code  •  ".repeat(8);
+const TEASE = [`${G}/decalco/cover.webp`, `${G}/godsing/shots/1.webp`, `${G}/pavat/cover.webp`, `${G}/prehistopia/shots/1.webp`, `${G}/tiles/decalco-brosser.webp`, `${G}/godsing/shots/3.webp`, `${G}/prehistopia/shots/2.webp`, `${G}/pavat/shots/1.webp`];
+const teaseEls = TEASE.map((src) => mk($("s1-win"), `<div class="abs" style="overflow:hidden; background:#111; box-shadow:0 30px 80px rgba(0,0,0,0.6);"><img src="${src}" style="width:100%; height:100%; object-fit:cover;" /></div>`));
+addBurst(0, 960, 420, 50, 1, ["#FF2B2B", "#FFFFFF", "#FF2B2B", "#FF8A1F"]);
 
-// éventail
-const fanEls = FAN.map((f) => {
-  const d = document.createElement("div");
-  d.className = "abs";
-  d.style.cssText = `width:300px; height:400px; left:-150px; top:-200px; border-radius:30px; background:${f.tint}; box-shadow:0 30px 60px rgba(0,0,0,0.45); overflow:visible;`;
-  d.innerHTML = `<div class="abs" style="inset:0; border-radius:30px; background:repeating-linear-gradient(135deg, rgba(255,255,255,0.10) 0 6px, transparent 6px 22px);"></div>
-    <img src="${P}/games/cards/${f.card}.png" class="abs" style="width:330px; left:-15px; bottom:24px;" />`;
-  $("s2-fan").appendChild(d);
-  return d;
-});
+function renderS1(b) {
+  const logoOn = b < 4;
+  $("s1-logo").style.display = logoOn ? "block" : "none";
+  $("s1-win").style.display = logoOn ? "none" : "block";
+  if (logoOn) {
+    const sqIn = E.outBack(seg(b, 0, 1), 2.6);
+    $("s1-sq").style.transform = `scale(${sqIn * (1 + 0.07 * pulse(b))}) rotate(${(1 - sqIn) * -120}deg)`;
+    const cIn = E.outBack(seg(b, 0.35, 1.2), 2);
+    $("s1-c").style.transform = `scale(${0.2 + 0.8 * cIn}) rotate(${(1 - cIn) * 50}deg)`;
+    $("s1-c").style.opacity = clamp(cIn * 2);
+    ring($("s1-ring"), b, 0.1, "#FF2B2B");
+    riseLetters(s1Word, b, 1, 0.05, 1.2);
+    $("s1-word").style.transform = `scale(${1 + 0.02 * pulse(b)})`;
+    pop($("s1-pill"), b, 2, { dur: 0.9 });
+    return;
+  }
+  // la montée : une capture par demi-temps, la fenêtre grossit jusqu'à remplir l'image
+  const u = b - 4;
+  const i = Math.min(7, Math.floor(u * 2));
+  const l = u * 2 - i;
+  const k = Math.pow(i / 7, 1.35);
+  const w = lerp(500, 1840, k), h = lerp(281, 1035, k);
+  teaseEls.forEach((el, j) => {
+    el.style.display = j === i ? "block" : "none";
+    if (j !== i) return;
+    Object.assign(el.style, { left: `${-w / 2}px`, top: `${-h / 2}px`, width: `${w}px`, height: `${h}px`, borderRadius: `${lerp(34, 10, k)}px` });
+    el.style.transform = `rotate(${(i % 2 ? 1 : -1) * lerp(5, 0.6, k)}deg) scale(${1 + 0.12 * (1 - E.outExpo(clamp(l * 1.6)))})`;
+    el.firstChild.style.transform = `scale(${1.25 - 0.2 * E.outExpo(clamp(l * 1.4))})`;
+  });
+}
 
-// jeux
-const gameEls = GAMES.map((g, i) => {
-  const L = document.createElement("div");
-  L.className = "abs";
-  L.style.cssText = `inset:0; background:${g.tint}; color:var(--ink);`;
-  L.innerHTML = `
-    <div class="abs" style="inset:0; background:repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 8px, transparent 8px 34px);"></div>
-    <div class="abs display g-marq" style="top:230px; left:0; white-space:nowrap; font-size:520px; font-weight:800; color:rgba(255,255,255,0.16);">${(g.name + " ").repeat(4)}</div>
-    <div class="abs label g-top" style="left:120px; top:132px; font-size:24px;">Jeu ${String(i + 1).padStart(2, "0")} / ${String(GAMES.length).padStart(2, "0")}</div>
-    <div class="abs display g-name" style="left:114px; top:170px; font-size:150px;"></div>
-    <div class="abs" style="left:120px; top:380px; perspective:1400px;">
-      <div class="shot g-shot" style="width:960px; height:540px; transform-origin:0% 50%;"><img src="${P}/games/${g.cover}" /></div>
-    </div>
-    <div class="abs g-pitch" style="left:122px; top:956px; font-size:40px; font-weight:500;">${g.pitch}</div>
-    <div class="abs g-card" style="left:1150px; top:180px; width:640px; height:760px; display:flex; align-items:center; justify-content:center;">
-      <img src="${P}/games/cards/${g.card}.png" style="max-width:600px; max-height:700px; filter:drop-shadow(0 40px 50px rgba(0,0,0,0.30));" />
-    </div>`;
-  $("s3").appendChild(L);
-  return {
-    L, marq: L.querySelector(".g-marq"), top: L.querySelector(".g-top"), shot: L.querySelector(".g-shot"),
-    pitch: L.querySelector(".g-pitch"), card: L.querySelector(".g-card"),
-    name: letters(L.querySelector(".g-name"), g.name),
-  };
-});
-
-// mur de captures
-const wallRows = [0, 1, 2].map((r) => {
-  const row = document.createElement("div");
-  row.className = "abs";
-  row.style.cssText = `left:0; top:${(r - 1) * 400 - 175}px; display:flex; gap:40px; white-space:nowrap;`;
-  const list = [...WALL.slice(r * 3), ...WALL.slice(0, r * 3), ...WALL];
-  row.innerHTML = list
-    .map((id) => `<div class="shot" style="flex:none; width:560px; height:350px; box-shadow:0 24px 40px rgba(0,0,0,0.18); background:#fff;"><img src="${P}/assets/projects/project-${id}.png" /></div>`)
-    .join("");
-  $("s4-wall").appendChild(row);
-  return row;
-});
-const hlEls = HIGHLIGHTS.map((h, i) => {
-  const d = document.createElement("div");
-  d.className = "abs";
-  const x = 800 + i * 360;
-  d.style.cssText = `left:${x}px; top:230px; width:330px; height:560px; border-radius:30px; background:#fff; box-shadow:0 30px 60px rgba(0,0,0,0.22); overflow:visible;`;
-  d.innerHTML = `
-    <div class="abs" style="left:0; right:0; top:0; height:400px; border-radius:30px 30px 0 0; overflow:hidden; background:${h.color};">
-      <img src="${P}/assets/projects/${h.shot}" style="width:100%; height:100%; object-fit:cover; object-position:top; opacity:0.28;" />
-    </div>
-    <img src="${P}/games/cards/${h.id}.png" class="abs" style="width:300px; left:15px; top:-40px; filter:drop-shadow(0 20px 24px rgba(0,0,0,0.25));" />
-    <div class="abs" style="left:26px; top:424px;"><span class="pill" style="background:var(--ink); color:#fff; font-size:18px; padding:7px 16px;">${h.kind}</span></div>
-    <div class="abs display" style="left:26px; top:474px; font-size:40px; color:var(--ink);">${h.name}</div>`;
-  $("s4-cards").appendChild(d);
-  return d;
-});
-
-// le studio
-const STEPS = ["L'idée.", "Le design.", "Le code."];
-const stepEls = STEPS.map((w, i) => {
-  const row = document.createElement("div");
-  row.className = "abs";
-  row.style.cssText = `left:0; top:${i * 215}px; width:1100px; height:200px;`;
-  row.innerHTML = `
-    <div class="abs display s-num" style="left:0; top:24px; font-size:40px; color:var(--red);">0${i + 1}</div>
-    <div class="abs s-bar" style="left:110px; top:178px; height:16px; width:0; border-radius:8px; background:var(--red);"></div>
-    <div class="abs display s-word" style="left:110px; top:0; font-size:160px; white-space:nowrap;">${w}</div>`;
-  $("s5-list").appendChild(row);
-  return { row, num: row.querySelector(".s-num"), bar: row.querySelector(".s-bar"), word: row.querySelector(".s-word") };
-});
-const STICKERS = ["decalco", "polinizz", "godsing"];
-const stickerEls = STICKERS.map((id, i) => {
-  const im = document.createElement("img");
-  im.src = `${P}/games/cards/${id}.png`;
-  im.className = "abs";
-  im.style.cssText = `width:440px; left:60px; top:${60 + i * 10}px; filter:drop-shadow(0 30px 40px rgba(0,0,0,0.5));`;
-  $("s5-sticker").appendChild(im);
-  return im;
-});
-
-/* ---------- timeline ---------- */
-const SC = [
-  { id: "s1", a: 0, b: 3.0, label: "" },
-  { id: "s2", a: 3.0, b: 7.0, label: "01  Manifeste" },
-  { id: "s3", a: 7.0, b: 15.0, label: "02  Jeux" },
-  { id: "s4", a: 15.0, b: 21.0, label: "03  Apps et sites" },
-  { id: "s5", a: 21.0, b: 26.0, label: "04  Le studio" },
-  { id: "s6", a: 26.0, b: 29.0, label: "05  Avignon" },
-  { id: "s7", a: 29.0, b: 34.0, label: "" },
+/* =====================================================================
+   2. LES JEUX (temps 8 à 40, 8 temps par jeu)
+   ===================================================================== */
+const GAMES = [
+  {
+    id: "decalco", name: "Decalco", tint: "#22B8F0", logo: "decalco/logo.webp", genre: "Décalcomanies pour enfants",
+    chips: [["mobile", "Mobile"], ["store", "Google Play"], ["web", "Navigateur"]],
+    build: (R) => ({
+      tab: mk(R, frameHTML(900, 538, [`${G}/decalco/cover.webp`], "left:-450px; top:-269px;")),
+      ph: [1, 2, 3].map((n) => mk(R, phoneHTML(286, [`${G}/decalco/shots/${n}.webp`], "left:-143px; top:-305px;"))),
+    }),
+    render: (D, u) => {
+      const k = E.inOutCubic(seg(u, 3.6, 4.4)); // bascule téléphones -> tablette
+      [-1, 0, 1].forEach((side, i) => {
+        const el = D.ph[i];
+        const p = E.outBack(seg(u, 0.1 + i * 0.5, 0.9 + i * 0.5), 1.6);
+        const bump = 1 + 0.03 * pulse(u);
+        let x = 1350 + side * 330, y = 545 + Math.abs(side) * 34 + (1 - p) * 900, r = side * 7, s = (side === 0 ? 1.12 : 1) * bump;
+        if (side === 0) { x = lerp(x, 1730, k); y = lerp(y, 610, k); r = lerp(0, 7, k); s = lerp(s, 0.92 * bump, k); }
+        else y += E.inCubic(seg(u, 3.5, 4.3)) * 1100;
+        el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
+        el.style.zIndex = side === 0 ? "5" : "3";
+        cut(el, u, [0.1 + i * 0.5], { punch: 0.3, drift: 0.01 });
+      });
+      const tp = E.outExpo(seg(u, 3.9, 4.8));
+      D.tab.style.opacity = u < 3.9 ? 0 : 1;
+      D.tab.style.transform = `translate(1290px, 470px) rotate(${lerp(-10, -2.5, tp)}deg) scale(${lerp(1.7, 1, tp) * (1 + 0.02 * pulse(u))})`;
+      D.tab.style.zIndex = "4";
+      cut(D.tab, u, [3.9], { punch: 0.35, drift: 0.02 });
+    },
+  },
+  {
+    id: "pavat", name: "Pavat", tint: "#7C4DFF", logo: "pavat/logo.webp", genre: "Puzzle",
+    chips: [["mobile", "Mobile"], ["web", "Navigateur"]],
+    build: (R) => ({
+      tab: mk(R, frameHTML(940, 608, [`${G}/pavat/shots/1.webp`, `${G}/pavat/cover.webp`, `${G}/tiles/pavat-grille.webp`], "left:-470px; top:-304px;")),
+      ph: mk(R, phoneHTML(290, [`${G}/pavat/shots/2.webp`], "left:-145px; top:-309px;")),
+    }),
+    render: (D, u) => {
+      const tp = E.outExpo(seg(u, 0, 0.9));
+      D.tab.style.transform = `translate(1290px, 490px) rotate(${lerp(8, 2, tp)}deg) scale(${lerp(1.6, 1, tp) * (1 + 0.025 * pulse(u))})`;
+      cut(D.tab, u, [0, 4, 6], { punch: 0.3, drift: 0.015 });
+      const pp = E.outBack(seg(u, 2, 2.9), 1.7);
+      D.ph.style.opacity = u < 2 ? 0 : 1;
+      D.ph.style.transform = `translate(1740px, ${640 + (1 - pp) * 800}px) rotate(${lerp(20, -7, pp)}deg) scale(${1 + 0.03 * pulse(u)})`;
+      D.ph.style.zIndex = "5";
+      cut(D.ph, u, [2], { punch: 0.3, drift: 0.012 });
+    },
+  },
+  {
+    id: "godsing", name: "Godsing", tint: "#14C98B", icon: "godsing/logo.png", genre: "Une planète générée à chaque partie",
+    chips: [["pc", "PC"]],
+    build: (R) => ({
+      mon: mk(R, monitorHTML(1010, [`${G}/godsing/shots/3.webp`, `${G}/godsing/shots/2.webp`, `${G}/godsing/shots/1.webp`, `${G}/godsing/cover.webp`], "left:-505px; top:-292px;")),
+    }),
+    render: (D, u) => {
+      const p = E.outExpo(seg(u, 0, 0.9));
+      D.mon.style.transform = `translate(1375px, 470px) rotate(${lerp(-7, 0, p)}deg) scale(${lerp(1.6, 1, p) * (1 + 0.025 * pulse(u))})`;
+      zoomThrough(D.mon, u, [0, 2, 4, 6]); // la planète, la carte, le château, le village
+    },
+  },
+  {
+    id: "prehistopia", name: "Préhistopia", tint: "#FF8A1F", genre: "City builder néolithique",
+    chips: [["web", "Navigateur"]],
+    build: (R) => ({
+      br: mk(R, browserHTML(1000, 608, [`${G}/prehistopia/cover.webp`, `${G}/prehistopia/shots/1.webp`, `${G}/prehistopia/shots/2.webp`, `${G}/prehistopia/shots/3.webp`], "left:-500px; top:-304px;")),
+    }),
+    render: (D, u) => {
+      const p = E.outExpo(seg(u, 0, 0.9));
+      const { idx } = cut(D.br, u, [0, 2, 4, 6], { punch: 0.34, drift: 0.02 }); // plaines, oasis, lacs gelés, village
+      D.br.style.transform = `translate(1380px, 510px) rotate(${lerp(7, 0, p) + (idx % 2 ? 1.6 : -1.6)}deg) scale(${lerp(1.6, 1, p) * (1 + 0.025 * pulse(u))})`;
+    },
+  },
 ];
-const DURATION = 34;
-const WIPE = 0.6;
+const gameEls = GAMES.map((g, i) => {
+  const L = mk($("s2"), `<div class="abs" style="inset:0; background:${g.tint}; color:var(--ink);"></div>`);
+  const burst = mk(L, `<div class="burst" style="left:1330px; top:500px; background:repeating-conic-gradient(rgba(255,255,255,0.16) 0 6deg, transparent 6deg 12deg);"></div>`);
+  const marq = mk(L, `<div class="abs display" style="top:650px; left:0; white-space:nowrap; font-size:520px; font-weight:800; color:rgba(255,255,255,0.20);">${(g.name + " ").repeat(5)}</div>`);
+  const R = mk(L, `<div class="abs" style="inset:0;"></div>`);
+  const D = g.build(R);
+  const top = mk(L, `<div class="abs label" style="left:112px; top:128px; font-size:24px;">Jeu ${String(i + 1).padStart(2, "0")} / 04</div>`);
+  const title = g.logo
+    ? mk(L, `<div class="abs" style="left:100px; top:176px; width:640px; height:250px; transform-origin:0 50%;"><img src="${G}/${g.logo}" style="width:100%; height:100%; object-fit:contain; object-position:left center; filter:drop-shadow(0 18px 22px rgba(0,0,0,0.28));" /></div>`)
+    : mk(L, `<div class="abs display" style="left:106px; top:196px; font-size:${g.name.length > 8 ? 112 : 120}px; font-weight:800; transform-origin:0 50%; white-space:nowrap; display:flex; align-items:center; gap:26px;">${g.icon ? `<img src="${G}/${g.icon}" style="width:150px; height:150px; image-rendering:pixelated; filter:drop-shadow(0 14px 18px rgba(0,0,0,0.3));" />` : ""}<span>${g.name}</span></div>`);
+  const genre = mk(L, `<div class="abs" style="left:110px; top:452px; transform-origin:0 50%;"><span class="pill" style="background:#fff; color:var(--ink); font-size:${g.genre.length > 28 ? 30 : 36}px;">${g.genre}</span></div>`);
+  const chips = mk(L, `<div class="abs" style="left:110px; top:556px; width:700px; display:flex; flex-wrap:wrap; gap:14px 0;">${g.chips.map(([ic, tx]) => chip(ic, tx)).join("")}</div>`);
+  const card = mk(L, `<img class="abs" src="${G}/cards/${g.id}.png" style="left:${g.chips.length > 2 ? 400 : 150}px; top:${g.chips.length > 2 ? 690 : 670}px; width:${g.chips.length > 2 ? 360 : 400}px; transform-origin:50% 90%; filter:drop-shadow(0 30px 34px rgba(0,0,0,0.35));" />`);
+  addBurst(LEAD + i * 8, 1330, 500, 46, 1.15, ["#FFFFFF", "#09090B", "#FFD23F", g.tint === "#7C4DFF" ? "#FF4FA3" : "#7C4DFF"]);
+  return { g, L, burst, marq, D, top, title, genre, chips: [...chips.children], card };
+});
 
-function diagWipe(el, p, skew = 18) {
-  // bord oblique qui balaie de gauche à droite
-  const x = lerp(-skew, 100 + skew, p);
-  el.style.clipPath = p >= 1 ? "none" : `polygon(0 0, ${x + skew}% 0, ${x}% 100%, 0 100%)`;
-}
-
-function renderS1(t) {
-  const sqIn = E.outBack(seg(t, 0.15, 0.85), 2.2);
-  const out = E.inExpo(seg(t, 2.3, 3.0));
-  const lift = E.inOutCubic(seg(t, 0.95, 1.5));
-  const scale = sqIn * (1 + out * 11);
-  $("s1-sq-wrap").style.transform = `translateY(${-lift * 70 * (1 - out) + out * 70}px)`;
-  $("s1-sq").style.transform = `scale(${scale}) rotate(${(1 - sqIn) * -90}deg)`;
-  $("s1-sq").style.borderRadius = `${64 * (1 - out * 0.9)}px`;
-  const cIn = E.outBack(seg(t, 0.45, 1.0), 2);
-  $("s1-c").style.transform = `scale(${0.2 + 0.8 * cIn}) rotate(${(1 - cIn) * 40}deg)`;
-  $("s1-c").style.opacity = clamp(cIn * 2) * (1 - seg(t, 2.35, 2.55));
-  riseLetters(s1Word, t, 1.05, 0.03);
-  $("s1-word").style.opacity = 1 - seg(t, 2.25, 2.45);
-  $("s1-word").style.transform = `translateY(${-E.inCubic(seg(t, 2.2, 2.5)) * 40}px)`;
-  const pl = E.outBack(seg(t, 1.6, 2.0));
-  $("s1-pill").style.transform = `scale(${pl})`;
-  $("s1-pill").style.opacity = clamp(pl) * (1 - seg(t, 2.2, 2.4));
-}
-
-function renderS2(t) {
-  // t local : 0..4
-  const phase = t < 0.5 ? 0 : t < 1.0 ? 1 : t < 1.5 ? 2 : 3;
-  const bgs = ["var(--red)", "var(--ink)", "var(--warm)", "var(--ink)"];
-  $("s2-bg").style.background = bgs[phase];
-  const big = $("s2-big");
-  if (phase < 3) {
-    const words = ["Jeux.", "Apps.", "Sites."];
-    const cols = ["#fff", "var(--red)", "var(--ink)"];
-    const lt = t - phase * 0.5;
-    big.style.display = "block";
-    big.textContent = words[phase];
-    big.style.color = cols[phase];
-    const p = E.outExpo(seg(lt, 0, 0.3));
-    big.style.transform = `translateY(-50%) scale(${1.35 - 0.35 * p}) rotate(${(1 - p) * (phase % 2 ? 4 : -4)}deg)`;
-    big.style.letterSpacing = `${-0.02 - (1 - p) * 0.06}em`;
-  } else big.style.display = "none";
-
-  const head = $("s2-head");
-  head.style.display = phase === 3 ? "block" : "none";
-  riseMasks(head, t, 1.5, 0.18, 0.8);
-  const hs = E.inOutCubic(seg(t, 2.1, 2.9));
-  head.style.transform = `translateY(${-hs * 20}px) scale(${1 - hs * 0.06})`;
-
-  // éventail
-  $("s2-fan").style.display = phase === 3 ? "block" : "none";
-  fanEls.forEach((el, i) => {
-    const k = i - 2;
-    const p = E.outBack(seg(t, 2.05 + Math.abs(k) * 0.08 + (k > 0 ? 0.02 : 0), 2.85 + Math.abs(k) * 0.08), 1.3);
-    const x = k * 290 * (0.4 + 0.6 * p);
-    const yEnd = -300 + Math.abs(k) * 40 - (k === 0 ? 30 : 0);
-    const y = lerp(250, yEnd, p) + wobble(t, 0.5, 8, i * 0.2);
-    const rot = k * 7 * p;
-    el.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${k === 0 ? 1.12 : 1})`;
-    el.style.zIndex = String(10 - Math.abs(k));
+function renderS2(b) {
+  gameEls.forEach((X, i) => {
+    const u = b - i * 8;
+    const on = u >= 0 && u < 8;
+    X.L.style.display = on ? "block" : "none";
+    if (!on) return;
+    X.burst.style.transform = `rotate(${u * 5}deg) scale(${1 + 0.05 * pulse(u)})`;
+    X.marq.style.transform = `translateX(${-150 - u * 150}px)`;
+    X.g.render(X.D, u);
+    X.top.style.opacity = seg(u, 0.2, 0.6);
+    slam(X.title, u, 0, { from: 2.6, dur: 1, rot: -6 });
+    slam(X.genre, u, 0.5, { from: 1.8, dur: 0.8 });
+    X.chips.forEach((c, j) => pop(c, u, 1 + j * 0.5, { dur: 0.8, y: 30 }));
+    const cp = E.outBack(seg(u, 1, 2), 2.2);
+    X.card.style.opacity = u < 1 ? 0 : clamp((u - 1) * 8);
+    X.card.style.transform = `translateY(${(1 - cp) * 420}px) rotate(${lerp(-30, -7, cp) + Math.sin(u * Math.PI) * 2.5}deg) scale(${(0.4 + 0.6 * cp) * (1 + 0.06 * pulse(u))})`;
   });
 }
 
-function renderS3(t) {
-  // t local : 0..8 ; un jeu toutes les 2 s
-  gameEls.forEach((G, i) => {
-    const u = t - i * 2;
-    const visible = u >= 0 && u < 2 + WIPE;
-    G.L.style.display = visible ? "block" : "none";
-    if (!visible) return;
-    G.L.style.zIndex = String(i + 1);
-    diagWipe(G.L, E.inOutCubic(seg(u, 0, 0.5)));
-    G.marq.style.transform = `translateX(${-200 - u * 260}px)`;
-    riseLetters(G.name, u, 0.25, 0.035, 0.6);
-    G.top.style.opacity = seg(u, 0.25, 0.5);
-    const sp = E.outExpo(seg(u, 0.18, 1.0));
-    G.shot.style.transform = `translateX(${(1 - sp) * -260}px) rotateY(${lerp(38, 14, sp) - u * 1.5}deg) rotateX(3deg) scale(${0.85 + 0.15 * sp})`;
-    G.shot.style.opacity = clamp(sp * 1.6);
-    const cp = E.outBack(seg(u, 0.4, 1.0), 2.0);
-    G.card.style.transform = `translate(${(1 - cp) * 140}px, ${(1 - cp) * 60 + wobble(u, 0.45, 10)}px) scale(${0.35 + 0.65 * cp}) rotate(${lerp(14, -4, cp) + wobble(u, 0.3, 1.5)}deg)`;
-    G.card.style.opacity = clamp(cp * 3);
-    const pp = E.outExpo(seg(u, 0.6, 1.1));
-    G.pitch.style.transform = `translateY(${(1 - pp) * 30}px)`;
-    G.pitch.style.opacity = pp;
+/* =====================================================================
+   3. PARTOUT (temps 40 à 48) : les mêmes jeux sur téléphone, sur PC, dans le navigateur
+   ===================================================================== */
+const PLAT = [
+  { x: 330, label: "Mobile", dev: (R) => mk(R, phoneHTML(300, [`${G}/decalco/shots/2.webp`, `${G}/pavat/shots/2.webp`, `${G}/decalco/shots/3.webp`, `${G}/decalco/shots/1.webp`, `${G}/pavat/shots/2.webp`], "left:-150px; top:-320px;")), y: 420 },
+  { x: 965, label: "PC", dev: (R) => mk(R, monitorHTML(700, [`${G}/godsing/shots/1.webp`, `${G}/godsing/shots/2.webp`, `${G}/godsing/cover.webp`, `${G}/godsing/shots/3.webp`, `${G}/godsing/shots/1.webp`], "left:-350px; top:-204px;")), y: 390 },
+  { x: 1585, label: "Web", dev: (R) => mk(R, browserHTML(540, 380, [`${G}/prehistopia/shots/3.webp`, `${G}/pavat/shots/1.webp`, `${G}/prehistopia/shots/2.webp`, `${G}/decalco/cover.webp`, `${G}/prehistopia/shots/1.webp`], "left:-270px; top:-190px;")), y: 410 },
+];
+const platEls = PLAT.map((p, i) => ({
+  p, dev: p.dev($("s3-devs")),
+  label: mk($("s3-devs"), `<div class="abs display" style="left:${p.x - 400}px; width:800px; top:800px; text-align:center; font-size:120px; font-weight:800;">${p.label}</div>`),
+  bar: mk($("s3-devs"), `<div class="abs" style="left:${p.x - 70}px; top:948px; width:140px; height:16px; border-radius:8px; background:var(--red); transform-origin:50% 50%;"></div>`),
+}));
+function renderS3(u) {
+  $("s3-burst").style.transform = `rotate(${u * 6}deg) scale(${1 + 0.06 * pulse(u)})`;
+  platEls.forEach((X, i) => {
+    const p = E.outBack(seg(u, i, i + 0.9), 1.9);
+    X.dev.style.opacity = u < i ? 0 : 1;
+    X.dev.style.transform = `translate(${X.p.x}px, ${X.p.y + (1 - p) * -700}px) rotate(${(1 - p) * (i - 1) * 16 + (i - 1) * 2}deg) scale(${1 + 0.05 * pulse(u) * (u >= 3 ? 1 : 0)})`;
+    cut(X.dev, u, [i, 4, 5, 6, 7], { punch: 0.32, drift: 0.02 });
+    slam(X.label, u, i + 0.15, { from: 2.2, dur: 0.8 });
+    X.bar.style.transform = `scaleX(${E.outExpo(seg(u, i + 0.4, i + 1.2))})`;
   });
 }
 
-function renderS4(t) {
-  // révélation en cercle
-  const r = E.inOutCubic(seg(t, 0, 0.6));
-  $("s4").style.clipPath = r >= 1 ? "none" : `circle(${r * 120}% at 50% 50%)`;
-  const wallIn = E.outExpo(seg(t, 0, 1.4));
-  $("s4-wall").style.transform = `translateX(${220 + (1 - wallIn) * 300}px) rotateX(24deg) rotateY(-14deg) rotateZ(-8deg) scale(${1.25 + (1 - wallIn) * 0.3})`;
-  wallRows.forEach((row, i) => {
-    const dir = i % 2 ? 1 : -1;
-    row.style.transform = `translateX(${-1600 + dir * (t * 140 + (1 - wallIn) * 300)}px)`;
+/* =====================================================================
+   4. APPS ET SITES (temps 48 à 64)
+   ===================================================================== */
+const WALL = ["polinizz", "archeode", "florine", "subscrivo", "123soleil", "serpenter", "arnaud", "randex", "brice"];
+const wallRows = [0, 1, 2].map((r) => {
+  const list = [...WALL.slice(r * 3), ...WALL.slice(0, r * 3), ...WALL];
+  return mk($("s4-wall"), `<div class="abs" style="left:0; top:${(r - 1) * 400 - 175}px; display:flex; gap:40px; white-space:nowrap;">${list.map((id) => `<div style="flex:none; width:560px; height:350px; border-radius:30px; overflow:hidden; box-shadow:0 24px 40px rgba(0,0,0,0.18); background:#fff;"><img src="${PR}/project-${id}.png" style="width:100%; height:100%; object-fit:cover; object-position:top;" /></div>`).join("")}</div>`);
+});
+const HL = [
+  { id: "polinizz", name: "Polinizz", kind: "App", what: "Les événements près de chez soi", tint: "#FFD23F" },
+  { id: "bobitheque", name: "Bobithèque", kind: "App mobile", what: "Des films à découvrir au hasard", tint: "#FF4FA3", phone: true },
+  { id: "123soleil", name: "1, 2, 3 Soleil", kind: "Site", what: "Une association de cinéma à Avignon", tint: "#22B8F0" },
+  { id: "apasnap", name: "Apasnap", kind: "App mobile", what: "Retrouver les photos de sa course", tint: "#14C98B", phone: true },
+  { id: "subscrivo", name: "Subscrivo", kind: "App", what: "Gérer ses abonnements", tint: "#7C4DFF" },
+  { id: "serpenter", name: "Serpenter", kind: "App", what: "Audit SEO et technique", tint: "#FF8A1F" },
+];
+const hlEls = HL.map((h, i) => {
+  const L = mk($("s4-hl"), `<div class="abs" style="inset:0; background:${h.tint}; color:var(--ink);"></div>`);
+  const burst = mk(L, `<div class="burst" style="left:${i % 2 ? 1320 : 600}px; top:540px; background:repeating-conic-gradient(rgba(255,255,255,0.22) 0 6deg, transparent 6deg 12deg);"></div>`);
+  const left = i % 2 === 0; // l'appareil à gauche, le texte à droite, puis l'inverse
+  const dx = left ? 610 : 1310, tx = left ? 1230 : 110;
+  const dev = h.phone
+    ? mk(L, phoneHTML(360, [`${PR}/project-${h.id}.png`], "left:-180px; top:-384px;"))
+    : mk(L, browserHTML(980, 640, [`${PR}/project-${h.id}.png`], "left:-490px; top:-320px;"));
+  dev.querySelector("img").style.objectPosition = "top";
+  const kind = mk(L, `<div class="abs" style="left:${tx}px; top:300px; transform-origin:0 50%;"><span class="pill" style="background:var(--ink); color:#fff; font-size:30px; padding:12px 26px;">${h.kind}</span></div>`);
+  const name = mk(L, `<div class="abs display" style="left:${tx - 4}px; top:384px; width:620px; font-size:${h.name.length > 10 ? 96 : 116}px; font-weight:800; transform-origin:0 50%;">${h.name}</div>`);
+  const what = mk(L, `<div class="abs" style="left:${tx}px; top:${h.name.length > 10 ? 620 : 540}px; width:560px; font-size:40px; font-weight:600; line-height:1.25;">${h.what}</div>`);
+  const card = mk(L, `<img class="abs" src="${G}/cards/${h.id}.png" style="left:${left ? 1500 : 380}px; top:640px; width:${h.id === "bobitheque" ? 340 : 300}px; transform-origin:50% 90%; filter:drop-shadow(0 26px 30px rgba(0,0,0,0.32));" />`);
+  return { h, L, burst, dev, kind, name, what, card, dx, left };
+});
+function renderS4(u) {
+  const intro = u < 4;
+  $("s4-intro").style.display = intro ? "block" : "none";
+  $("s4-hl").style.display = intro ? "none" : "block";
+  if (intro) {
+    $("s4-wall").style.transform = `translateX(120px) rotateX(24deg) rotateY(-14deg) rotateZ(-8deg) scale(${1.3 + 0.04 * pulse(u)})`;
+    wallRows.forEach((row, i) => { row.style.transform = `translateX(${-1700 + (i % 2 ? 1 : -1) * u * 260}px)`; });
+    slam($("s4-w1"), u, 0, { from: 3, dur: 0.9, rot: -5 });
+    slam($("s4-w2"), u, 2, { from: 3, dur: 0.9, rot: 5 });
+    return;
+  }
+  hlEls.forEach((X, i) => {
+    const v = u - 4 - i * 2;
+    const on = v >= 0 && v < 2;
+    X.L.style.display = on ? "block" : "none";
+    if (!on) return;
+    X.burst.style.transform = `rotate(${v * 8}deg)`;
+    const p = E.outExpo(seg(v, 0, 0.8));
+    const side = X.left ? -1 : 1;
+    X.dev.style.transform = `translate(${X.dx + (1 - p) * side * 900}px, ${X.h.phone ? 560 : 530}px) rotate(${lerp(side * 16, side * -2.5, p)}deg) scale(${1 + 0.03 * pulse(v)})`;
+    cut(X.dev, v, [0], { punch: 0.2, drift: 0.03 });
+    slam(X.kind, v, 0.1, { from: 1.8, dur: 0.6 });
+    slam(X.name, v, 0.15, { from: 1.7, dur: 0.7 });
+    const w = E.outExpo(seg(v, 0.4, 1));
+    X.what.style.opacity = w; X.what.style.transform = `translateY(${(1 - w) * 30}px)`;
+    const cp = E.outBack(seg(v, 0.5, 1.3), 2.2);
+    X.card.style.opacity = v < 0.5 ? 0 : 1;
+    X.card.style.transform = `translateY(${(1 - cp) * 300}px) rotate(${lerp(side * -24, side * 6, cp)}deg) scale(${0.4 + 0.6 * cp})`;
   });
-  riseMasks($("s4-title"), t, 0.35, 0.12, 0.8);
-  const sub = E.outExpo(seg(t, 0.8, 1.4));
-  $("s4-sub").style.opacity = sub;
-  $("s4-sub").style.transform = `translateY(${(1 - sub) * 24}px)`;
-  $("s4-veil2").style.opacity = 0.82 * E.inOutCubic(seg(t, 2.6, 3.1));
-  hlEls.forEach((el, i) => {
-    const p = E.outBack(seg(t, 2.8 + i * 0.2, 3.5 + i * 0.2), 1.6);
-    const y = (1 - p) * 700 + wobble(t, 0.4, 7, i * 0.3) + (i === 1 ? -26 : 0);
-    el.style.transform = `translateY(${y}px) rotate(${(1 - p) * (i - 1) * 12 + (i - 1) * 2.5}deg)`;
+}
+
+/* =====================================================================
+   5. LA MOSAÏQUE (temps 64 à 72) : tout, d'un coup
+   ===================================================================== */
+const MOSAIC = [
+  `${G}/decalco/cover.webp`, `${PR}/project-polinizz.png`, `${G}/godsing/shots/1.webp`, `${G}/tiles/pavat-grille.webp`, `${PR}/project-archeode.png`, `${G}/prehistopia/shots/1.webp`,
+  `${PR}/project-subscrivo.png`, `${G}/prehistopia/cover.webp`, `${G}/tiles/decalco-brosser.webp`, `${G}/pavat/cover.webp`, `${G}/godsing/shots/2.webp`, `${PR}/project-123soleil.png`,
+  `${G}/godsing/cover.webp`, `${PR}/project-arnaud.png`, `${G}/pavat/shots/1.webp`, `${G}/prehistopia/shots/2.webp`, `${G}/tiles/decalco-banquise.webp`, `${PR}/project-serpenter.png`,
+  `${PR}/project-randex.png`, `${G}/tiles/godsing-chateau.webp`, `${G}/prehistopia/shots/3.webp`, `${PR}/project-florine.png`, `${G}/godsing/shots/3.webp`, `${PR}/project-brice.png`,
+  `${G}/tiles/prehistopia-village.webp`, `${PR}/project-polinizz.png`, `${G}/decalco/cover.webp`, `${G}/tiles/godsing-foyers.webp`, `${G}/pavat/cover.webp`, `${PR}/project-subscrivo.png`,
+];
+const TW = 380, TH = 238, GAP = 24, COLS = 6, ROWS = 5;
+const tileEls = MOSAIC.map((src, i) => {
+  const c = i % COLS, r = Math.floor(i / COLS);
+  const x = (c - (COLS - 1) / 2) * (TW + GAP), y = (r - (ROWS - 1) / 2) * (TH + GAP);
+  const el = mk($("s5-grid"), `<div class="abs" style="left:${x - TW / 2}px; top:${y - TH / 2}px; width:${TW}px; height:${TH}px; border-radius:26px; overflow:hidden; background:#111;"><img src="${src}" style="width:100%; height:100%; object-fit:cover;" /></div>`);
+  return { el, d: Math.hypot(x, y) / 1300, x, y };
+});
+function renderS5(u) {
+  $("s5-grid").style.transform = `rotateX(${lerp(26, 14, seg(u, 0, 8))}deg) rotateZ(${lerp(-10, -5, seg(u, 0, 8))}deg) scale(${lerp(0.98, 1.12, seg(u, 0, 8)) * (1 + 0.025 * pulse(u))})`;
+  tileEls.forEach((T, i) => {
+    const p = E.outBack(seg(u, T.d * 1.6, T.d * 1.6 + 0.9), 2.4);
+    const out = E.inExpo(seg(u, 7.2, 8)); // tout est aspiré vers le centre
+    T.el.style.opacity = u < T.d * 1.6 ? 0 : 1;
+    T.el.style.transform = `translate(${-T.x * out}px, ${-T.y * out}px) scale(${Math.max(0, p) * (1 - out * 0.9)}) rotate(${(1 - p) * (i % 2 ? 20 : -20)}deg)`;
   });
+  $("s5-dim").style.opacity = 0.72 * seg(u, 3.7, 4.1);
+  slam($("s5-l1"), u, 4, { from: 2.6, dur: 0.9, rot: -4 });
+  slam($("s5-l2"), u, 6, { from: 2.6, dur: 0.9, rot: 4 });
+  const o = 1 - seg(u, 7.3, 7.8);
+  if (u >= 4) $("s5-l1").style.opacity = o;
+  if (u >= 6) $("s5-l2").style.opacity = o;
 }
 
-function renderS5(t) {
-  const p = E.inOutExpo(seg(t, 0, 0.55));
-  $("s5").style.clipPath = p >= 1 ? "none" : `inset(${(1 - p) * 100}% 0 0 0)`;
-  const head = $("s5-head");
-  riseMasks(head, t, 0.3, 0.2, 0.8);
-  exitMasks(head, t, 1.6, 0.08, 0.4);
-  head.style.display = t < 2.15 ? "block" : "none";
-  stepEls.forEach((S, i) => {
-    const st = 2.25 + i * 0.5;
-    const p = E.outExpo(seg(t, st, st + 0.35));
-    S.word.style.transform = `translateX(${(1 - p) * 80}px) scale(${1.25 - 0.25 * p})`;
-    S.word.style.transformOrigin = "0 50%";
-    S.word.style.opacity = clamp(p * 2);
-    S.num.style.opacity = seg(t, st, st + 0.2);
-    const bp = E.outExpo(seg(t, st + 0.15, st + 0.7));
-    S.bar.style.width = `${bp * [470, 700, 600][i]}px`;
-  });
-  const f = E.outExpo(seg(t, 3.75, 4.3));
-  $("s5-foot").style.opacity = f;
-  $("s5-foot").style.transform = `translateY(${(1 - f) * 24}px)`;
-  stickerEls.forEach((im, i) => {
-    const st = 2.25 + i * 0.5;
-    const pin = E.outBack(seg(t, st, st + 0.5), 1.8);
-    const pout = seg(t, st + 0.5, st + 0.62);
-    const last = i === stickerEls.length - 1;
-    const op = last ? clamp(pin * 3) : clamp(pin * 3) * (1 - pout);
-    im.style.opacity = op;
-    im.style.transform = `translateY(${(1 - pin) * 200 + wobble(t, 0.4, 8)}px) rotate(${lerp(-18, [6, -5, 4][i], pin)}deg) scale(${0.5 + 0.5 * pin})`;
-  });
+/* =====================================================================
+   6. OUTRO (temps 72 à 84)
+   ===================================================================== */
+const s6Word = letters($("s6-word"), "Studio Castel");
+addBurst(72, 960, 330, 60, 1.3);
+function renderS6(u) {
+  const sp = E.outExpo(seg(u, 0, 1.4));
+  $("s6-sq").style.transform = `scale(${lerp(12, 1, sp) * (1 + 0.06 * pulse(u) * seg(u, 1, 1.2))}) rotate(${(1 - sp) * 30}deg)`;
+  $("s6-sq").style.borderRadius = `${lerp(6, 64, sp)}px`;
+  const cIn = E.outBack(seg(u, 0.5, 1.5), 2);
+  $("s6-c").style.transform = `scale(${0.2 + 0.8 * cIn})`;
+  $("s6-c").style.opacity = clamp(cIn * 2);
+  ring($("s6-ring"), u, 0.9, "#FF2B2B");
+  riseLetters(s6Word, u, 1.6, 0.05, 1.2);
+  const l = E.outExpo(seg(u, 3, 4));
+  $("s6-line").style.opacity = l;
+  $("s6-line").style.transform = `translateY(${(1 - l) * 24}px)`;
+  const c = E.outBack(seg(u, 4, 5), 1.8);
+  $("s6-cta").style.opacity = clamp(c * 2);
+  $("s6-cta").style.transform = `translateY(${(1 - c) * 50}px) scale(${1 + 0.015 * pulse(u)})`;
 }
 
-function renderS6(t) {
-  diagWipe($("s6"), E.inOutCubic(seg(t, 0, 0.5)), 0);
-  riseLetters(s6Word, t, 0.25, 0.045, 0.6);
-  const s = E.outExpo(seg(t, 0.75, 1.25));
-  $("s6-sub").style.opacity = s;
-  $("s6-sub").style.transform = `translateY(${(1 - s) * 24}px)`;
-  const b1 = E.outExpo(seg(t, 0.35, 1.1));
-  const b2 = E.outExpo(seg(t, 0.55, 1.3));
-  $("s6-band1").style.transform = `rotate(-5deg) translateX(${(1 - b1) * -2400}px)`;
-  $("s6-band2").style.transform = `rotate(3deg) translateX(${(1 - b2) * 2400}px)`;
-  $("s6-t1").style.transform = `translateX(${-300 - t * 260}px)`;
-  $("s6-t2").style.transform = `translateX(${-1500 + t * 220}px)`;
-}
-
-function renderS7(t) {
-  const sp = E.outExpo(seg(t, 0, 0.9));
-  const scale = lerp(14, 1, sp);
-  $("s7-sq").style.transform = `scale(${scale}) rotate(${(1 - sp) * 25}deg)`;
-  $("s7-sq").style.borderRadius = `${lerp(4, 64, sp)}px`;
-  const cIn = E.outBack(seg(t, 0.55, 1.05), 2);
-  $("s7-c").style.transform = `scale(${0.2 + 0.8 * cIn})`;
-  $("s7-c").style.opacity = clamp(cIn * 2);
-  riseLetters(s7Word, t, 0.95, 0.03);
-  const l = E.outExpo(seg(t, 1.5, 2.0));
-  $("s7-line").style.opacity = l;
-  $("s7-line").style.transform = `translateY(${(1 - l) * 20}px)`;
-  const c = E.outBack(seg(t, 1.9, 2.4), 1.8);
-  $("s7-cta").style.opacity = clamp(c * 2);
-  $("s7-cta").style.transform = `translateY(${(1 - c) * 40}px)`;
-  $("s7-black").style.opacity = seg(t, 4.4, 5.0);
-}
-
-const RENDER = { s1: renderS1, s2: renderS2, s3: renderS3, s4: renderS4, s5: renderS5, s6: renderS6, s7: renderS7 };
-
-function hudColor(t) {
-  if (t < 3) return null;
-  if (t < 3.5) return "#09090B";
-  if (t < 4.0) return "#fff";
-  if (t < 4.5) return "#09090B";
-  if (t < 7.0) return "#fff";
-  if (t < 15.0) return "#09090B";
-  if (t < 21.0) return "#09090B";
-  if (t < 26.0) return "#fff";
-  if (t < 29.0) return "#09090B";
-  return null;
-}
+/* ---------- timeline (en temps) ---------- */
+const SC = [
+  { id: "s1", a: 0, fn: renderS1 },
+  { id: "s2", a: 8, fn: renderS2 },
+  { id: "s3", a: 40, fn: renderS3 },
+  { id: "s4", a: 48, fn: renderS4 },
+  { id: "s5", a: 64, fn: renderS5 },
+  { id: "s6", a: 72, fn: renderS6 },
+];
+/** Coupes franches : [temps, force de l'éclair, force de la secousse]. */
+const CUTS = [
+  [0, 0.5, 1], [8, 1, 1.6], [16, 0.9, 1.3], [24, 0.9, 1.3], [32, 0.9, 1.3],
+  [10, 0.25, 0.3], [12, 0.45, 0.5], [14, 0.25, 0.3], [18, 0.25, 0.3], [20, 0.45, 0.5], [22, 0.25, 0.3],
+  [26, 0.3, 0.3], [28, 0.3, 0.4], [30, 0.3, 0.3], [34, 0.35, 0.4], [36, 0.35, 0.4], [38, 0.35, 0.4],
+  [40, 0.9, 1.2], [41, 0.3, 0.8], [42, 0.3, 0.8], [44, 0.35, 0.5], [45, 0.25, 0.4], [46, 0.25, 0.4], [47, 0.25, 0.4],
+  [48, 0.9, 1.2], [50, 0.5, 1], [52, 0.8, 1], [54, 0.7, 0.9], [56, 0.7, 0.9], [58, 0.7, 0.9], [60, 0.7, 0.9], [62, 0.7, 0.9],
+  [64, 0.9, 1.2], [68, 0.4, 1.2], [70, 0.4, 1.2], [72, 1, 1.6],
+];
+for (let i = 0; i < 8; i++) CUTS.push([4 + i * 0.5, 0.12 + i * 0.04, 0.25 + i * 0.1]);
 
 function render(t) {
-  SC.forEach((s, i) => {
-    const el = $(s.id);
-    const next = SC[i + 1];
-    const end = next ? next.a + WIPE : s.b;
-    const on = t >= s.a && t < end;
-    el.style.display = on ? "block" : "none";
-    el.style.zIndex = String(i + 1);
-    if (on) RENDER[s.id](t - s.a);
-  });
-  const col = hudColor(t);
+  const b = t / PER;
+  let cur = SC[0];
+  for (const s of SC) if (b >= s.a) cur = s;
+  for (const s of SC) $(s.id).style.display = s === cur ? "block" : "none";
+  cur.fn(b - cur.a);
+  renderBursts(b);
+
+  let fl = 0, sx = 0, sy = 0, zoom = 0;
+  for (const [at, f, s] of CUTS) {
+    const age = b - at;
+    if (age < 0 || age > 1.5) continue;
+    fl = Math.max(fl, f * Math.exp(-age * 7));
+    const amp = s * 26 * Math.exp(-age * 5);
+    sx += Math.sin(age * 38 + at) * amp; sy += Math.cos(age * 31 + at * 2) * amp * 0.7;
+    zoom = Math.max(zoom, s * 0.035 * Math.exp(-age * 4));
+  }
+  $("flash").style.opacity = fl * 0.8;
+  $("cam").style.transform = `translate(${sx}px, ${sy}px) scale(${1.012 + zoom + 0.006 * pulse(b)})`;
+  $("black").style.opacity = Math.max(seg(b, TOTAL - 2.5, TOTAL - 0.3), 1 - seg(t, 0, 0.08));
+
   const hud = $("hud");
-  hud.style.opacity = col ? 1 : 0;
-  if (col) hud.style.color = col;
-  const cur = SC.find((s) => t >= s.a && t < s.b);
-  $("hud-bl").textContent = cur ? cur.label : "";
-  // l'éventail du manifeste occupe le bas de l'image
-  const low = t >= 4.5 && t < 7.0 ? 0 : 1;
-  $("hud-bl").style.opacity = low;
-  $("hud-br").style.opacity = low;
+  hud.style.opacity = b >= 8 && b < 72 ? 1 : 0;
+  hud.style.color = b >= 40 && b < 48 || b >= 64 ? "#fff" : "#09090B";
+  $("hud-br").style.opacity = b >= 52 && b < 64 ? 0 : 1; // les illustrations des projets occupent ce coin
 }
 
 window.DURATION = DURATION;
+window.AUDIO = M.file ? { file: M.file, start: M.drop - LEAD * PER } : null;
 window.render = render;
 window.ready = (async () => {
-  await Promise.all(["600", "700", "800"].map((w) => document.fonts.load(`${w} 100px Poppins`)).concat(["400", "500", "600"].map((w) => document.fonts.load(`${w} 40px Inter`))));
+  await Promise.all([["600", "Poppins"], ["700", "Poppins"], ["800", "Poppins"], ["500", "Inter"], ["600", "Inter"], ["italic 800", "Saira"]].map(([w, f]) => document.fonts.load(`${w} 60px ${f}`)));
   await document.fonts.ready;
   await Promise.all([...document.images].map((im) => (im.complete ? im.decode().catch(() => {}) : new Promise((r) => { im.onload = im.onerror = r; }).then(() => im.decode().catch(() => {})))));
   return true;
 })();
 
-// Aperçu dans un navigateur : lecture en boucle, mise à l'échelle de la fenêtre. ?t=12.5 fige une image.
+// Aperçu dans un navigateur : lecture en boucle avec le son. ?t=12.5 fige une image, ?b=40 fige un temps.
 if (!navigator.webdriver) {
   const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $("stage").style.transform = `scale(${k})`; };
   addEventListener("resize", fit); fit();
   const q = new URLSearchParams(location.search);
   window.ready.then(() => {
     if (q.has("t")) return render(parseFloat(q.get("t")));
-    const t0 = performance.now();
-    const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    if (q.has("b")) return render(parseFloat(q.get("b")) * PER);
+    const audio = window.AUDIO ? new Audio(window.AUDIO.file) : null;
+    let t0 = performance.now();
+    const start = () => { t0 = performance.now(); if (audio) { audio.currentTime = window.AUDIO.start; audio.play().catch(() => {}); } };
+    const loop = () => {
+      let t = (performance.now() - t0) / 1000;
+      if (audio && !audio.paused) t = audio.currentTime - window.AUDIO.start;
+      if (t >= DURATION) { start(); t = 0; }
+      render(Math.max(0, t));
+      requestAnimationFrame(loop);
+    };
+    if (audio) { $("play").style.display = "flex"; $("play").onclick = () => { $("play").style.display = "none"; start(); }; }
     loop();
   });
 }
