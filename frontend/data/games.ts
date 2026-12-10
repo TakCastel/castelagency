@@ -53,8 +53,7 @@ export type GameTrailer =
 
 // TODO(placeholder) : remplacer par l'adresse de la page itch.io dès qu'elle existe.
 export const MBC_ITCH_URL = "https://itch.io/REPLACE_ME";
-// TODO(placeholder) : remplacer par l'invitation Discord permanente.
-export const DISCORD_URL = "https://discord.gg/REPLACE_ME";
+export const DISCORD_URL = "https://discord.gg/cg4qNR6XUT";
 export const PATREON_URL = "https://www.patreon.com/studiocastel";
 
 export const games: Game[] = [
