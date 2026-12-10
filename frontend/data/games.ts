@@ -40,7 +40,7 @@ export type Game = {
    */
   trailer?: GameTrailer | null;
   /** Boutons de téléchargement par système. S'ils existent, la page les affiche à la place de `links`. */
-  downloads?: { os: "Windows" | "Mac" | "Linux"; href: string }[];
+  downloads?: { os: "Windows" | "Mac" | "Linux"; label: string; href: string }[];
   /** Note courte sous les boutons de téléchargement (une ligne par entrée). */
   installNote?: string[];
   /** Liens communauté (Discord, Patreon), affichés sous les téléchargements. */
@@ -51,8 +51,8 @@ export type GameTrailer =
   | { kind: "video"; src: string; poster?: string; width: number; height: number; label: string }
   | { kind: "gif"; src: string; width: number; height: number; alt: string };
 
-// TODO(placeholder) : remplacer par l'adresse de la page itch.io dès qu'elle existe.
-export const MBC_ITCH_URL = "https://itch.io/REPLACE_ME";
+/** Installeurs servis par la route app/api/mbc/download/route.ts (store privé Netlify Blobs). */
+const mbcDownload = (os: "windows" | "mac" | "linux" | "linux-deb") => `/api/mbc/download?os=${os}`;
 export const DISCORD_URL = "https://discord.gg/cg4qNR6XUT";
 export const PATREON_URL = "https://www.patreon.com/studiocastel";
 
@@ -77,11 +77,12 @@ export const games: Game[] = [
       { src: "/games/motherboard-city/shots/2.webp", width: 1920, height: 1080, alt: "Motherboard City : la ville vue sous un autre angle, avec ses quartiers reliés par des pistes de cuivre" },
       { src: "/games/motherboard-city/shots/3.webp", width: 1920, height: 1080, alt: "Motherboard City : la fenêtre des rapports, avec la production et la consommation de chaque ressource" },
     ],
-    links: [{ label: "Télécharger sur itch.io", href: MBC_ITCH_URL, kind: "download" }],
+    links: [{ label: "Télécharger pour Windows, Mac et Linux", href: "https://studio-castel.com/mbc", kind: "download" }],
     downloads: [
-      { os: "Windows", href: MBC_ITCH_URL },
-      { os: "Mac", href: MBC_ITCH_URL },
-      { os: "Linux", href: MBC_ITCH_URL },
+      { os: "Windows", label: "Windows", href: mbcDownload("windows") },
+      { os: "Mac", label: "Mac", href: mbcDownload("mac") },
+      { os: "Linux", label: "Linux (AppImage)", href: mbcDownload("linux") },
+      { os: "Linux", label: "Linux (.deb)", href: mbcDownload("linux-deb") },
     ],
     installNote: [
       "Windows : si SmartScreen s'affiche, clique sur « More info » puis « Run anyway ».",

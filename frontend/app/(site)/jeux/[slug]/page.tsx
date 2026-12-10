@@ -125,7 +125,7 @@ export default async function GamePage({
           {game.downloads && game.downloads.length > 0 ? (
             <div className="mt-8 flex flex-wrap gap-3" aria-label="Télécharger le jeu">
               {game.downloads.map((d, i) => (
-                <Button key={d.os} href={d.href} external variant={i === 0 ? "red" : "white"}>{d.os}</Button>
+                <Button key={d.label} href={d.href} external variant={i === 0 ? "red" : "white"}>{d.label}</Button>
               ))}
             </div>
           ) : (

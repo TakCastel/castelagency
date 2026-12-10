@@ -150,7 +150,7 @@ export function gameJsonLd(game: Game): Json {
     ...(game.cover ? { image: abs(game.cover.src) } : {}),
     ...(game.screenshots.length ? { screenshot: game.screenshots.map((s) => abs(s.src)) } : {}),
     ...(play ? { gamePlatform: "Navigateur web" } : {}),
-    ...(game.downloads?.length ? { gamePlatform: game.downloads.map((d) => (d.os === "Mac" ? "macOS" : d.os)) } : {}),
+    ...(game.downloads?.length ? { gamePlatform: [...new Set(game.downloads.map((d) => (d.os === "Mac" ? "macOS" : d.os)))] } : {}),
     ...(game.links.length ? { sameAs: game.links.map((l) => abs(l.href)) } : {}),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
