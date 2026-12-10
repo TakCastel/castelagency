@@ -64,6 +64,8 @@ const nextConfig = {
     const toHome = legacyRoutes.map((source) => ({ source, destination: "/", permanent: true }));
     return [
       // Ordre : les règles précises d'abord.
+      // Lien court du jeu (posts, écran titre). Temporaire (307) pour pouvoir le faire pointer ailleurs plus tard.
+      { source: "/mbc", destination: "/jeux/motherboard-city", permanent: false },
       { source: "/devis", destination: "/contact", permanent: true },
       // Anciennes pages de services : vers la page de services locale (qui a repris l'URL /developpeur-web-avignon).
       { source: "/services", destination: "/developpeur-web-avignon", permanent: true },

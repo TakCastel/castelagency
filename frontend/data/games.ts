@@ -32,9 +32,69 @@ export type Game = {
   /** Teinte dominante du jeu, pour habiller sa carte. */
   tint: string;
   status: "available" | "in-progress";
+  /** Mention courte affichée au-dessus du titre (ex. "Free Early Access v0.1"). */
+  badge?: string;
+  /**
+   * GIF ou vidéo en tête de page, à la place de la cover. null = emplacement prévu mais pas encore de fichier :
+   * la cover reste affichée.
+   */
+  trailer?: GameTrailer | null;
+  /** Boutons de téléchargement par système. S'ils existent, la page les affiche à la place de `links`. */
+  downloads?: { os: "Windows" | "Mac" | "Linux"; href: string }[];
+  /** Note courte sous les boutons de téléchargement (une ligne par entrée). */
+  installNote?: string[];
+  /** Liens communauté (Discord, Patreon), affichés sous les téléchargements. */
+  community?: { label: string; href: string }[];
 };
 
+export type GameTrailer =
+  | { kind: "video"; src: string; poster?: string; width: number; height: number; label: string }
+  | { kind: "gif"; src: string; width: number; height: number; alt: string };
+
+// TODO(placeholder) : remplacer par l'adresse de la page itch.io dès qu'elle existe.
+export const MBC_ITCH_URL = "https://itch.io/REPLACE_ME";
+// TODO(placeholder) : remplacer par l'invitation Discord permanente.
+export const DISCORD_URL = "https://discord.gg/REPLACE_ME";
+export const PATREON_URL = "https://www.patreon.com/studiocastel";
+
 export const games: Game[] = [
+  {
+    slug: "motherboard-city",
+    name: "Motherboard City",
+    pitch:
+      "Un city builder en pixel art isométrique où ta ville se construit sur une carte mère. Pose des composants, trace des pistes de cuivre et fais grandir ta ville du 8 bits jusqu'à l'ère de l'IA.",
+    description: [
+      "Motherboard City sort en Free Early Access v0.1 : le jeu est gratuit et complet, sans limite de temps ni contenu bloqué.",
+      "Pour Windows, Mac et Linux. Le jeu est en anglais par défaut et disponible en 12 langues, dont le français.",
+    ],
+    badge: "Free Early Access v0.1",
+    cover: { src: "/games/motherboard-city/cover.webp", width: 1920, height: 1080, alt: "Motherboard City : une ville de composants électroniques en vue isométrique, autour du processeur et de ses ventilateurs" },
+    logo: null,
+    heroArt: "shot",
+    // Vidéo « une ville naît et grandit », enregistrée depuis le jeu (?demo=build) en 1280x720.
+    trailer: { kind: "video", src: "/games/motherboard-city/trailer.mp4", poster: "/games/motherboard-city/cover.webp", width: 1280, height: 720, label: "Motherboard City : une ville naît et grandit autour du processeur" },
+    screenshots: [
+      { src: "/games/motherboard-city/shots/1.webp", width: 1920, height: 1080, alt: "Motherboard City : gros plan sur le processeur, entouré de condensateurs, de résistances et de ventilateurs" },
+      { src: "/games/motherboard-city/shots/2.webp", width: 1920, height: 1080, alt: "Motherboard City : la ville vue sous un autre angle, avec ses quartiers reliés par des pistes de cuivre" },
+      { src: "/games/motherboard-city/shots/3.webp", width: 1920, height: 1080, alt: "Motherboard City : la fenêtre des rapports, avec la production et la consommation de chaque ressource" },
+    ],
+    links: [{ label: "Télécharger sur itch.io", href: MBC_ITCH_URL, kind: "download" }],
+    downloads: [
+      { os: "Windows", href: MBC_ITCH_URL },
+      { os: "Mac", href: MBC_ITCH_URL },
+      { os: "Linux", href: MBC_ITCH_URL },
+    ],
+    installNote: [
+      "Windows : si SmartScreen s'affiche, clique sur « More info » puis « Run anyway ».",
+      "Mac : la première fois, fais un clic droit sur l'app puis « Open ». Sur macOS 15 ou plus récent : Réglages Système, Confidentialité et sécurité, puis « Open Anyway ».",
+    ],
+    community: [
+      { label: "Rejoindre le Discord", href: DISCORD_URL },
+      { label: "Soutenir le studio sur Patreon", href: PATREON_URL },
+    ],
+    tint: "#1F7A3A",
+    status: "available",
+  },
   {
     slug: "decalco",
     name: "Decalco",

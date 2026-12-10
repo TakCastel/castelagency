@@ -64,16 +64,47 @@ export default async function GamePage({
           className="mx-auto max-w-5xl overflow-hidden rounded-card shadow-card"
           style={{ backgroundColor: game.tint }}
         >
-          <GameCover
-            game={game}
-            priority
-            sizes="(min-width: 1024px) 1024px, 92vw"
-          />
+          {game.trailer?.kind === "video" ? (
+            <video
+              src={game.trailer.src}
+              poster={game.trailer.poster}
+              width={game.trailer.width}
+              height={game.trailer.height}
+              aria-label={game.trailer.label}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              className="h-auto w-full"
+            />
+          ) : game.trailer?.kind === "gif" ? (
+            // GIF animé : pas d'optimiseur d'images, il ne garderait que la première image.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={game.trailer.src}
+              alt={game.trailer.alt}
+              width={game.trailer.width}
+              height={game.trailer.height}
+              className="h-auto w-full"
+            />
+          ) : (
+            <GameCover
+              game={game}
+              priority
+              sizes="(min-width: 1024px) 1024px, 92vw"
+            />
+          )}
         </div>
       </section>
 
       <section className="px-4 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-16">
         <div className="mx-auto max-w-5xl">
+          {game.badge && (
+            <p className="mb-4 inline-flex rounded-full bg-castel-red px-4 py-1.5 font-display text-sm font-semibold text-castel-ink">
+              {game.badge}
+            </p>
+          )}
           <h1 className="font-display text-[44px] font-bold leading-[1.05] tracking-[-0.02em] sm:text-7xl lg:text-[88px]">
             {game.name}
           </h1>
@@ -91,12 +122,42 @@ export default async function GamePage({
               {"Ce jeu n'est pas encore présenté. Revenez bientôt."}
             </p>
           )}
-          {game.links.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {game.links.map((link, i) => (
-                <Button key={link.href} href={link.href} external variant={i === 0 ? "red" : "white"}>{link.label}</Button>
+          {game.downloads && game.downloads.length > 0 ? (
+            <div className="mt-8 flex flex-wrap gap-3" aria-label="Télécharger le jeu">
+              {game.downloads.map((d, i) => (
+                <Button key={d.os} href={d.href} external variant={i === 0 ? "red" : "white"}>{d.os}</Button>
               ))}
             </div>
+          ) : (
+            game.links.length > 0 && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {game.links.map((link, i) => (
+                  <Button key={link.href} href={link.href} external variant={i === 0 ? "red" : "white"}>{link.label}</Button>
+                ))}
+              </div>
+            )
+          )}
+          {game.installNote && game.installNote.length > 0 && (
+            <ul className="mt-5 max-w-2xl list-none space-y-1.5 p-0 text-sm leading-relaxed text-[#A1A1AA]">
+              {game.installNote.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          )}
+          {game.community && game.community.length > 0 && (
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base">
+              {game.community.map((c) => (
+                <a
+                  key={c.href}
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-white underline decoration-castel-red decoration-2 underline-offset-4 hover:text-castel-red"
+                >
+                  {c.label}
+                </a>
+              ))}
+            </p>
           )}
         </div>
       </section>
