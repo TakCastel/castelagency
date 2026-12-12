@@ -12,9 +12,11 @@ STORE="mbc-releases"
 nl() { npx -y netlify-cli@latest "$@"; }
 pick() { ls -1 "$DIR"/*_"${VERSION}"_*"$1" 2>/dev/null | head -1; }
 
-MANIFEST="{\"version\":\"$VERSION\",\"files\":{"
+MANIFEST="{\"version\":\"$VERSION\",\"pub_date\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"files\":{"
 SEP=""
-for row in "windows|-setup.exe|Windows-Setup.exe" "mac|.dmg|macOS.dmg" "linux|.AppImage|Linux.AppImage" "linux-deb|.deb|Linux.deb"; do
+# mac-updater : archive .app.tar.gz lue par la mise à jour automatique du jeu (pas proposée sur la page).
+# Chaque fichier qui a un .sig (signature du updater Tauri) voit sa signature recopiée dans le manifeste.
+for row in "windows|-setup.exe|Windows-Setup.exe" "mac|.dmg|macOS.dmg" "mac-updater|.app.tar.gz|macOS.app.tar.gz" "linux|.AppImage|Linux.AppImage" "linux-deb|.deb|Linux.deb"; do
   IFS='|' read -r os ext suffix <<<"$row"
   f="$(pick "$ext")"
   [ -n "$f" ] && [ -f "$f" ] || { echo "Installeur $VERSION introuvable pour $os dans $DIR" >&2; exit 1; }
@@ -22,7 +24,9 @@ for row in "windows|-setup.exe|Windows-Setup.exe" "mac|.dmg|macOS.dmg" "linux|.A
   echo "envoi $os : $(basename "$f") ($((size / 1000000)) Mo)"
   nl blobs:set "$STORE" "$VERSION/$os" --input "$f" --force >/dev/null
   nl blobs:set "$STORE" "latest/$os" --input "$f" --force >/dev/null
-  MANIFEST+="$SEP\"$os\":{\"filename\":\"MotherboardCity-$VERSION-$suffix\",\"size\":$size}"
+  sig=""
+  [ -f "$f.sig" ] && sig=",\"signature\":\"$(tr -d '\n' < "$f.sig")\""
+  MANIFEST+="$SEP\"$os\":{\"filename\":\"MotherboardCity-$VERSION-$suffix\",\"size\":$size$sig}"
   SEP=","
 done
 MANIFEST+="}}"
