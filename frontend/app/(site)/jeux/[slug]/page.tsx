@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Button } from "@/components/site/Button";
+import { DownloadButtons } from "@/components/site/DownloadButtons";
 import { GameCardCompact } from "@/components/site/GameCardCompact";
 import { GameCover } from "@/components/site/GameCover";
 import { ScreenshotGallery } from "@/components/site/ScreenshotGallery";
@@ -123,11 +124,7 @@ export default async function GamePage({
             </p>
           )}
           {game.downloads && game.downloads.length > 0 ? (
-            <div className="mt-8 flex flex-wrap gap-3" aria-label="Télécharger le jeu">
-              {game.downloads.map((d, i) => (
-                <Button key={d.label} href={d.href} external variant={i === 0 ? "red" : "white"}>{d.label}</Button>
-              ))}
-            </div>
+            <DownloadButtons game={game.name} downloads={game.downloads} />
           ) : (
             game.links.length > 0 && (
               <div className="mt-8 flex flex-wrap gap-3">

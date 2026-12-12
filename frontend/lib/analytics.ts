@@ -100,3 +100,21 @@ export function trackNavClick(params: { link_name: string; link_url: string }): 
     nav_link_url: params.link_url,
   });
 }
+
+/** Événement : téléchargement d'un jeu (événement GA4 recommandé « file_download »). */
+export function trackGameDownload(params: { game: string; os: string; link_url: string }): void {
+  pushToDataLayer({
+    event: "file_download",
+    game_name: params.game,
+    download_os: params.os,
+    link_url: params.link_url,
+  });
+  if (!shouldLoadDirectGa()) return;
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  window.gtag("event", "file_download", {
+    game_name: params.game,
+    download_os: params.os,
+    file_name: `${params.game} ${params.os}`,
+    link_url: params.link_url,
+  });
+}
