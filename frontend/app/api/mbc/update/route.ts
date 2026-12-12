@@ -48,7 +48,7 @@ export async function GET(req: Request) {
     JSON.stringify({
       version,
       pub_date: manifest?.pub_date,
-      url: `${SITE}/api/mbc/download?os=${os}`,
+      url: `${SITE}/api/mbc/download?os=${os}&via=update`,
       signature: file.signature,
       notes: `Motherboard City ${version}`,
     }),
