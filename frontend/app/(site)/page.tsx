@@ -67,7 +67,8 @@ export default function HomePage() {
               <h2 className={`${h2} mt-5 text-white`}>{featured.title}</h2>
               <p className="mt-5 max-w-md text-lg font-medium">{featured.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                {featured.url && <Button href={featured.url} external variant="ink">Voir {featured.title}</Button>}
+                {featured.googlePlayUrl && <Button href={featured.googlePlayUrl} external variant="ink">Télécharger sur Google Play</Button>}
+                {featured.url && <Button href={featured.url} external variant={featured.googlePlayUrl ? "white" : "ink"}>Voir {featured.title}</Button>}
                 <Button href={`/projets/${featured.id}`} variant="white">En savoir plus</Button>
               </div>
             </div>

@@ -5,11 +5,11 @@
 import { projectsDetail, type ProjectDetail } from "./projects";
 
 /** Projet mis en avant juste après les jeux (aucun libellé affiché). */
-export const FEATURED_PROJECT_ID = "polinizz";
+export const FEATURED_PROJECT_ID = "butinizz";
 
 /** Projets affichés, dans l'ordre. Pavat et Préhistopia sont des jeux (data/games.ts) ; Brice Théâte est retiré. */
 const SHOWN_IDS = [
-  "polinizz",
+  "butinizz",
   "bobitheque",
   "serpenter",
   "randex",
@@ -25,7 +25,7 @@ const SHOWN_IDS = [
 export type ProjectKind = "app" | "client" | "guide";
 
 const KIND: Record<string, ProjectKind> = {
-  polinizz: "app",
+  butinizz: "app",
   bobitheque: "app",
   serpenter: "app",
   randex: "app",
@@ -40,7 +40,6 @@ const KIND: Record<string, ProjectKind> = {
 
 /** Couleur de la carte derrière l'illustration (public/games/cards/<id>.png). */
 export const CARD_COLOR: Record<string, string> = {
-  polinizz: "#FFFFFF",
   bobitheque: "#FF4FA3",
   serpenter: "#6D5BFF",
   randex: "#2DBE6C",

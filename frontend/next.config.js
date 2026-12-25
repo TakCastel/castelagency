@@ -64,6 +64,8 @@ const nextConfig = {
     const toHome = legacyRoutes.map((source) => ({ source, destination: "/", permanent: true }));
     return [
       // Ordre : les règles précises d'abord.
+      // Polinizz s'appelle maintenant Butinizz.
+      { source: "/projets/polinizz", destination: "/projets/butinizz", permanent: true },
       // Lien court du jeu (posts, écran titre). Temporaire (307) pour pouvoir le faire pointer ailleurs plus tard.
       { source: "/mbc", destination: "/jeux/motherboard-city", permanent: false },
       { source: "/devis", destination: "/contact", permanent: true },

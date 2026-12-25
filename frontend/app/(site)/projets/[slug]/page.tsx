@@ -105,11 +105,18 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             {p.title}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white sm:text-xl">{clean(p.description)}</p>
-          {p.url && (
-            <div className="mt-8">
-              <Button href={p.url} variant="red" external={!internal}>
-                {cta}
-              </Button>
+          {(p.url || p.googlePlayUrl) && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {p.googlePlayUrl && (
+                <Button href={p.googlePlayUrl} variant="red" external>
+                  Télécharger sur Google Play
+                </Button>
+              )}
+              {p.url && (
+                <Button href={p.url} variant={p.googlePlayUrl ? "white" : "red"} external={!internal}>
+                  {cta}
+                </Button>
+              )}
             </div>
           )}
         </div>

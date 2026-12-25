@@ -27,6 +27,8 @@ export type ProjectTestimonial = {
 };
 
 export type ProjectDetail = ProjectItem & {
+  /** Fiche Google Play, si l'appli y est publiée : ajoute le bouton « Télécharger sur Google Play ». */
+  googlePlayUrl?: string;
   /** Libellé du lien « Voir le site » / CTA (défaut selon isMobileApp) */
   urlCtaLabel?: string;
   /** Contexte / cas d’usage du projet */
@@ -51,31 +53,19 @@ export type ProjectDetail = ProjectItem & {
 
 export const projectsDetail: ProjectDetail[] = [
   {
-    id: "polinizz",
-    title: "Polinizz",
-    description: "Moteur de recherche d'événements près de chez soi.",
-    image: "/assets/projects/project-polinizz.png",
-    imageAlt: "Aperçu du projet Polinizz, recherche d’événements.",
-    url: "https://polinizz.fr/",
+    id: "butinizz",
+    title: "Butinizz",
+    description: "L'appli des sorties à Avignon et autour.",
+    image: "/assets/projects/project-butinizz.png",
+    imageAlt: "Butinizz sur téléphone : l'accueil « Sortir à Avignon » et la carte des sorties.",
+    url: "https://butinizz.com",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.butinizz.app",
     useCase:
-      "Polinizz permet de découvrir les événements (culture, sport, loisirs) près de chez soi, de créer des événements pour les associations et collectivités, et de sauvegarder des favoris. Le projet s’engage aussi pour la protection des abeilles (reversement Patreon).",
-    whatIDid: [
-      "Conception et développement du produit (recherche d’événements, création, favoris).",
-      "Design et UX du site, intégration des parcours utilisateur.",
-      "Mise en place du soutien Patreon et de la page dédiée aux abeilles.",
-      "SEO, performance et accessibilité.",
-    ],
-    howIWorked: [
-      "Product building de bout en bout : stratégie, design, dev, déploiement.",
-      "Itérations courtes avec retours utilisateurs et priorisation de la roadmap.",
-      "Accompagnement incubateur French Tech pour structurer le projet.",
-    ],
-    accomplishments: [
-      "Site en production avec recherche par ville, création d’événements et favoris.",
-      "Engagement biodiversité intégré (partenariat apiculteurs).",
-      "Base solide pour évolutions (notifications, app mobile, etc.).",
-    ],
-    technologies: ["Next.js", "React", "TypeScript", "Netlify", "PWA", "Patreon"],
+      "Butinizz rassemble les sorties d'Avignon et des communes jusqu'à 30 km autour. On cherche une envie, un lieu ou une date, on regarde la carte, on garde ses favoris. C'est gratuit, sur Android et sur le web.",
+    whatIDid: [],
+    howIWorked: [],
+    accomplishments: ["Appli Android publiée sur Google Play.", "Site en ligne sur butinizz.com."],
+    technologies: ["Next.js", "React", "TypeScript", "Capacitor", "MapLibre"],
   },
   {
     id: "formation-ia",

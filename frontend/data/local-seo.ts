@@ -114,7 +114,7 @@ export const servicePages: ServicePage[] = [
         ],
       },
     ],
-    projectIds: ["123soleil", "polinizz", "florine"],
+    projectIds: ["123soleil", "butinizz", "florine"],
     gameSlugs: [],
     faq: [
       {
@@ -225,7 +225,7 @@ export const servicePages: ServicePage[] = [
         ],
       },
     ],
-    projectIds: ["polinizz", "bobitheque", "apasnap"],
+    projectIds: ["butinizz", "bobitheque", "apasnap"],
     gameSlugs: [],
     faq: [
       {
